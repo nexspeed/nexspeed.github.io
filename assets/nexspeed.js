@@ -39,7 +39,7 @@ function netLabel(){if(!nc){set('net','');return}const p=[];if(nc.type&&nc.type!
 netLabel();
 async function j(u,t=6000){const c=new AbortController();setTimeout(()=>c.abort(),t);const r=await fetch(u,{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;return r}
 /* Real owner of the network (ASN), e.g. AS9541 → Cyber Internet Services (Pvt) Ltd. */
-const cleanHolder=h=>String(h||'').replace(/^[A-Z0-9][A-Z0-9-]*-(AP|AS|NET|PK)\s+/,'').replace(/^AS\d+\s+/,'').replace(/,\s*[A-Z]{2}$/,'').trim();
+const cleanHolder=h=>String(h||'').replace(/^[A-Z0-9][A-Z0-9-]*-(AP|AS|NET|PK)(\s+-)?\s+/,'').replace(/^AS\d+\s+/,'').replace(/,\s*[A-Z]{2}$/,'').trim();
 async function asName(asn){
  try{const r=await j('https://stat.ripe.net/data/as-overview/data.json?resource=AS'+asn);const d=await r.json();const h=cleanHolder(d?.data?.holder);if(h)return h}catch(e){}
  try{const r=await j('https://ipinfo.io/json');const d=await r.json();const o=String(d.org||'');if(o.startsWith('AS'+asn))return cleanHolder(o.replace(/^AS\d+\s+/,''))}catch(e){}

@@ -400,7 +400,7 @@ Future<PhaseResult> runUpload(TestServer s, void Function(double) onTick,
 
 // ---------------------------------------------------------------- IP / network info
 String _cleanHolder(String h) => h
-    .replaceFirst(RegExp(r'^[A-Z0-9][A-Z0-9-]*-(AP|AS|NET|PK)\s+'), '')
+    .replaceFirst(RegExp(r'^[A-Z0-9][A-Z0-9-]*-(AP|AS|NET|PK)(\s+-)?\s+'), '')
     .replaceFirst(RegExp(r'^AS\d+\s+'), '')
     .replaceFirst(RegExp(r',\s*[A-Z]{2}$'), '')
     .trim();

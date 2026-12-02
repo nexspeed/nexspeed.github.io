@@ -2,7 +2,7 @@
 """Builds the NexSpeed static site (pages, sitemap, robots, manifest, icons, OG image).
 Run from the repo root:  python tools/build_site.py
 Change BASE when you move to a custom domain (e.g. https://nexspeed.pk)."""
-import html, json, os, re, datetime, math
+import html, json, os, re, datetime, math, hashlib
 
 BASE = "https://nexspeed.github.io"  # no trailing slash
 SITE = "NexSpeed"
@@ -361,6 +361,10 @@ dict(path="download/", tool=False, changefreq="monthly", priority="0.7",
 ]
 
 # --------------------------------------------------------------------- templates
+def ver(rel_path):
+    with open(os.path.join(ROOT, rel_path), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 
@@ -406,7 +410,7 @@ def page(p):
     tool = TOOL.replace("{rel}", rel) if p["tool"] else ""
     apps = APP_CARDS.replace("{rel}", rel) if p["tool"] else ""
     body = p["body"].replace("{rel}", rel).replace("{releases}", RELEASES)
-    script = f'<script src="{rel}assets/nexspeed.js" defer></script>'
+    script = f'<script src="{rel}assets/nexspeed.js?v={ver("assets/nexspeed.js")}" defer></script>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -438,7 +442,7 @@ def page(p):
 <link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png">
 <link rel="manifest" href="{rel}manifest.webmanifest">
 <link rel="preconnect" href="https://speed.cloudflare.com" crossorigin>
-<link rel="stylesheet" href="{rel}assets/nexspeed.css">
+<link rel="stylesheet" href="{rel}assets/nexspeed.css?v={ver("assets/nexspeed.css")}">
 <script type="application/ld+json">{jsonld(p)}</script>
 </head>
 <body>
@@ -520,7 +524,7 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect w
 """
 
 SW = """// NexSpeed service worker: offline shell. Speed tests always need the network.
-const C='nexspeed-v1';
+const C='nexspeed-v2';
 const SHELL=['./','assets/nexspeed.css','assets/nexspeed.js','favicon.svg','assets/icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
