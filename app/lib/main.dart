@@ -350,6 +350,11 @@ class _HomeState extends State<Home> {
   Widget _header() {
     final i = info;
     return Row(children: [
+      ClipRRect(
+        borderRadius: BorderRadius.circular(7),
+        child: Image.asset('assets/icon/icon.png', width: 28, height: 28),
+      ),
+      const SizedBox(width: 8),
       const Expanded(
         child: Text.rich(TextSpan(children: [
           TextSpan(text: 'Nex', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),

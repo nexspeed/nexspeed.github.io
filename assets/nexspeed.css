@@ -8,7 +8,7 @@ a{color:var(--dl)}
 /* nav */
 .nav{position:sticky;top:0;z-index:5;background:#0a0e13e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:14px;min-height:52px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}.logo b{color:var(--dl)}
+.logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}.logo img{display:block;border-radius:7px}.logo b{color:var(--dl)}
 .nav ul{display:flex;gap:4px 14px;list-style:none;margin:0;padding:0;overflow-x:auto;flex:1;justify-content:flex-end;scrollbar-width:none}
 .nav ul a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap;padding:12px 0;display:block}
 .nav ul a:hover,.nav ul a[aria-current]{color:var(--ink)}

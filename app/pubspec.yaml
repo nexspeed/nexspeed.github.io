@@ -14,5 +14,10 @@ dependencies:
   path_provider: ^2.1.4
   open_filex: ^4.5.0
 
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.1
+
 flutter:
   uses-material-design: true
+  assets:
+    - assets/icon/icon.png

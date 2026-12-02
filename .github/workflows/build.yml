@@ -34,6 +34,8 @@ jobs:
       - name: Add missing Android platform files
         run: flutter create --org com.wsnex --project-name nexspeed --platforms=android .
       - run: flutter pub get
+      - name: App icon
+        run: dart run flutter_launcher_icons -f icons/android.yaml
       - name: Build APKs
         run: |
           V="${APP_VERSION#v}"
@@ -75,6 +77,8 @@ jobs:
         shell: pwsh
         run: (Get-Content windows/runner/main.cpp) -replace 'L"nexspeed"','L"NexSpeed by WSNex"' | Set-Content windows/runner/main.cpp
       - run: flutter pub get
+      - name: App icon
+        run: dart run flutter_launcher_icons -f icons/windows.yaml
       - name: Build
         shell: pwsh
         run: |
@@ -126,7 +130,7 @@ jobs:
           mkdir -p $D/DEBIAN $D/opt/nexspeed $D/usr/bin $D/usr/share/applications $D/usr/share/icons/hicolor/512x512/apps
           cp -r "$B"/. $D/opt/nexspeed/
           ln -s /opt/nexspeed/nexspeed $D/usr/bin/nexspeed
-          cp ../assets/icon-512.png $D/usr/share/icons/hicolor/512x512/apps/nexspeed.png
+          cp assets/icon/icon.png $D/usr/share/icons/hicolor/512x512/apps/nexspeed.png
           printf '[Desktop Entry]\nName=NexSpeed\nComment=Internet speed test by WSNex\nExec=/opt/nexspeed/nexspeed\nIcon=nexspeed\nTerminal=false\nType=Application\nCategories=Network;Utility;\n' > $D/usr/share/applications/nexspeed.desktop
           printf 'Package: nexspeed\nVersion: %s\nArchitecture: amd64\nMaintainer: WSNex <safyan12911@users.noreply.github.com>\nDepends: libgtk-3-0\nSection: net\nPriority: optional\nHomepage: https://nexspeed.github.io/\nDescription: NexSpeed internet speed test\n Download, upload, ping, jitter, IP, ISP and shared vs dedicated check.\n' "$V" > $D/DEBIAN/control
           dpkg-deb --build --root-owner-group $D NexSpeed-Linux-x64.deb
@@ -156,6 +160,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" macos/Runner/Info.plist || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName NexSpeed" macos/Runner/Info.plist || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string NexSpeed" macos/Runner/Info.plist
       - run: flutter pub get
+      - name: App icon
+        run: dart run flutter_launcher_icons -f icons/macos.yaml
       - name: Build
         run: |
           V="${APP_VERSION#v}"
@@ -186,6 +192,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" ios/Runner/Info.plist || true
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" ios/Runner/Info.plist || true
       - run: flutter pub get
+      - name: App icon
+        run: dart run flutter_launcher_icons -f icons/ios.yaml
       - name: Build (unsigned)
         run: |
           V="${APP_VERSION#v}"

@@ -43,14 +43,9 @@ class AboutScreen extends StatelessWidget {
             child: ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 16), children: [
               Box(
                 child: Row(children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                        color: C.tile,
-                        border: Border.all(color: C.line),
-                        borderRadius: BorderRadius.circular(14)),
-                    child: const Icon(Icons.speed, color: C.dl, size: 34),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: Image.asset('assets/icon/icon.png', width: 56, height: 56),
                   ),
                   const SizedBox(width: 12),
                   const Expanded(

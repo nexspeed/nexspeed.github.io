@@ -507,7 +507,7 @@ def page(p):
 <script type="application/ld+json">{jsonld(p)}</script>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="{rel}">Nex<b>Speed</b></a><nav aria-label="Main"><ul>{nav}</ul></nav></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="{rel}"><img src="{rel}favicon.svg" width="28" height="28" alt="">Nex<b>Speed</b></a><nav aria-label="Main"><ul>{nav}</ul></nav></div></header>
 <main class="wrap">
 {crumbs}
 <section class="hero"><h1>{esc(p['h1'])}</h1><p class="lead">{esc(p['lead'])}</p></section>
@@ -533,56 +533,34 @@ def write(rel_path, text, mode="w"):
 
 # --------------------------------------------------------------------- images
 def images():
+    """Icons and the social image are made from assets/brand/ (the NexSpeed logo)."""
     from PIL import Image, ImageDraw, ImageFont
+    B = lambda n: os.path.join(ROOT, "assets/brand", n)
+    logo = Image.open(B("logo-1024.png")).convert("RGBA")
+    square = Image.open(B("square-1024.png")).convert("RGBA")
+    mask = Image.open(B("maskable-1024.png")).convert("RGBA")
+    for size, name, src in [(512, "icon-512.png", logo), (192, "icon-192.png", logo), (32, "icon-32.png", logo),
+                            (180, "apple-touch-icon.png", square), (512, "icon-maskable-512.png", mask)]:
+        src.resize((size, size), Image.LANCZOS).save(os.path.join(ROOT, "assets", name))
     fdir = "/usr/share/fonts/truetype/google-fonts/"
     def font(sz):
-        for n in ("Poppins-Bold.ttf",):
-            try: return ImageFont.truetype(fdir + n, sz)
-            except OSError: pass
-        return ImageFont.load_default()
-    BG, LINE, DL, UP, INK, MUT = (10, 14, 19), (29, 40, 51), (34, 211, 238), (163, 230, 53), (232, 238, 244), (147, 163, 180)
-
-    def gauge(d, cx, cy, r, w, frac):
-        box = [cx - r, cy - r, cx + r, cy + r]
-        d.arc(box, 135, 405, fill=LINE, width=w)
-        d.arc(box, 135, 135 + 270 * frac, fill=DL, width=w)
-        for a in (135, 135 + 270 * frac):  # round caps
-            x = cx + (r - w / 2) * math.cos(math.radians(a)); y = cy + (r - w / 2) * math.sin(math.radians(a))
-            d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=LINE if a == 135 and frac == 0 else DL)
-
-    def icon(size, pad=0.0):
-        s = size * 4
-        im = Image.new("RGB", (s, s), BG); d = ImageDraw.Draw(im)
-        r = int(s * (0.36 - pad / 2)); w = int(s * 0.1 * (1 - pad))
-        gauge(d, s // 2, int(s * 0.56), r, w, 0.68)
-        # needle dot
-        cx, cy = s // 2, int(s * 0.56); a = math.radians(135 + 270 * 0.68)
-        d.line([cx, cy, cx + (r * 0.55) * math.cos(a), cy + (r * 0.55) * math.sin(a)], fill=INK, width=int(w * 0.45))
-        d.ellipse([cx - w * 0.5, cy - w * 0.5, cx + w * 0.5, cy + w * 0.5], fill=INK)
-        return im.resize((size, size), Image.LANCZOS)
-
-    icon(512).save(os.path.join(ROOT, "assets/icon-512.png"))
-    icon(192).save(os.path.join(ROOT, "assets/icon-192.png"))
-    icon(512, pad=0.2).save(os.path.join(ROOT, "assets/icon-maskable-512.png"))
-    icon(180).save(os.path.join(ROOT, "assets/apple-touch-icon.png"))
-    icon(32).save(os.path.join(ROOT, "assets/icon-32.png"))
-
+        try: return ImageFont.truetype(fdir + "Poppins-Bold.ttf", sz)
+        except OSError: return ImageFont.load_default()
+    INK, MUT, DL, UP = (232, 238, 244), (147, 163, 180), (34, 211, 238), (163, 230, 53)
     W, H = 1200, 630
-    im = Image.new("RGB", (W * 2, H * 2), BG); d = ImageDraw.Draw(im)
-    gauge(d, 1720, 700, 380, 64, 0.72)
-    d.text((1720, 640), "87.4", font=font(170), fill=INK, anchor="mm")
-    d.text((1720, 770), "Mbps", font=font(56), fill=MUT, anchor="mm")
-    d.text((120, 300), "Nex", font=font(150), fill=INK)
-    d.text((120 + d.textlength("Nex", font=font(150)), 300), "Speed", font=font(150), fill=DL)
+    im = Image.new("RGBA", (W * 2, H * 2), (10, 14, 19, 255)); d = ImageDraw.Draw(im)
+    big = logo.resize((900, 900), Image.LANCZOS); im.alpha_composite(big, (1380, 180))
+    f150 = font(150)
+    d.text((120, 300), "Nex", font=f150, fill=INK)
+    d.text((120 + d.textlength("Nex", font=f150), 300), "Speed", font=f150, fill=DL)
     d.text((124, 520), "Internet speed test", font=font(74), fill=INK)
     y = 680
-    for t, c in (("Download · Upload · Ping · Jitter", MUT), ("IP & ISP · Shared vs Dedicated", MUT)):
-        d.text((124, y), t, font=font(48), fill=c); y += 80
-    d.text((124, 1080), "Free · Web, Android & Windows · by WSNex", font=font(42), fill=UP)
-    im.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets/og.png"), optimize=True)
+    for t in ("Download · Upload · Ping · Jitter", "IP & ISP · Shared vs Dedicated"):
+        d.text((124, y), t, font=font(48), fill=MUT); y += 80
+    d.text((124, 1080), "Free · Web, Android, Windows, Mac, Linux, iPhone · by WSNex", font=font(40), fill=UP)
+    im.convert("RGB").resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets/og.png"), optimize=True)
 
-FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0e13"/><path d="M15.7 46.3A23 23 0 1 1 48.3 46.3" fill="none" stroke="#1d2833" stroke-width="7" stroke-linecap="round"/><path d="M15.7 46.3A23 23 0 0 1 50.6 23.5" fill="none" stroke="#22d3ee" stroke-width="7" stroke-linecap="round"/><path d="M32 36 L44 27" stroke="#e8eef4" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="36" r="4" fill="#e8eef4"/></svg>
-"""
+FAVICON = open(os.path.join(ROOT, "assets/brand/logo.svg"), encoding="utf-8").read()
 
 SW = """// NexSpeed service worker: offline shell. Speed tests always need the network.
 const C='nexspeed-v2';
