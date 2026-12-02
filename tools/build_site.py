@@ -4,11 +4,11 @@ Run from the repo root:  python tools/build_site.py
 Change BASE when you move to a custom domain (e.g. https://nexspeed.pk)."""
 import html, json, os, re, datetime, math
 
-BASE = "https://safyan12911-a.github.io/nexspeed"  # no trailing slash
+BASE = "https://nexspeed.github.io"  # no trailing slash
 SITE = "NexSpeed"
 TODAY = datetime.date.today().isoformat()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RELEASES = "https://github.com/safyan12911-a/nexspeed/releases/latest"
+RELEASES = "https://github.com/nexspeed/nexspeed.github.io/releases/latest"
 
 NAV = [("", "Speed Test"), ("ping-test/", "Ping Test"), ("my-ip/", "My IP"),
        ("shared-vs-dedicated-internet/", "Shared vs Dedicated"), ("wifi-speed-test/", "WiFi Test"),

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /app/
 Disallow: /tools/
 
-Sitemap: https://safyan12911-a.github.io/nexspeed/sitemap.xml
+Sitemap: https://nexspeed.github.io/sitemap.xml

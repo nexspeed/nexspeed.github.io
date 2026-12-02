@@ -1,6 +1,6 @@
 # NexSpeed — Internet Speed Test (by WSNex)
 
-Website: **https://safyan12911-a.github.io/nexspeed/** (after GitHub Pages is on)
+Website: **https://nexspeed.github.io/** (after GitHub Pages is on)
 
 Free speed test: download, upload, ping, jitter, ping under load, public IP (IPv4/IPv6),
 ISP, ASN, and a shared vs dedicated line score. Web + Android + Windows.
@@ -16,13 +16,14 @@ ISP, ASN, and a shared vs dedicated line score. Web + Android + Windows.
 | `app/` | Flutter app (Android + Windows) |
 | `.github/workflows/build.yml` | Builds APK + Windows zip; a `v*` tag publishes a Release |
 
-## Turn the website on (one time)
+## Turn the website on at nexspeed.github.io (one time)
 
-1. **Settings → General → Danger Zone → Change visibility → Public**
-   (free GitHub Pages needs a public repo).
-2. **Settings → Pages → Build and deployment → Source: Deploy from a branch →
-   Branch: `main`, folder `/ (root)` → Save.**
-3. Wait 1–2 minutes, open https://safyan12911-a.github.io/nexspeed/
+1. Create a free GitHub organization named **nexspeed**: https://github.com/organizations/new
+2. This repo → **Settings → General → Danger Zone → Transfer** → owner `nexspeed`.
+3. **Settings → General → Repository name** → `nexspeed.github.io` → Rename.
+4. **Change visibility → Public.**
+5. **Settings → Pages → Deploy from a branch → `main`, `/ (root)` → Save.**
+6. Open https://nexspeed.github.io/ after 1–2 minutes.
 
 ## Publish the apps (download links on the site)
 
