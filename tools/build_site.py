@@ -11,9 +11,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RELEASES = "https://github.com/nexspeed/nexspeed.github.io/releases/latest"
 
 NAV = [("", "Speed Test"), ("ping-test/", "Ping Test"), ("my-ip/", "My IP"),
-       ("shared-vs-dedicated-internet/", "Shared vs Dedicated"), ("wifi-speed-test/", "WiFi Test"),
-       ("download/", "Download App")]
-FOOT = NAV + [("internet-speed-test-pakistan/", "Speed Test Pakistan"), ("ptcl-speed-test/", "PTCL Speed Test")]
+       ("guides/", "Guides"), ("faq/", "FAQ"), ("download/", "Download")]
+FOOT = NAV + [("shared-vs-dedicated-internet/", "Shared vs Dedicated"), ("wifi-speed-test/", "WiFi Test"),
+              ("internet-speed-test-pakistan/", "Speed Test Pakistan"), ("ptcl-speed-test/", "PTCL Speed Test")]
+GROUPS = {"": "Speed test", "ping-test/": "Ping & jitter", "my-ip/": "IP address & CGNAT",
+          "shared-vs-dedicated-internet/": "Shared vs dedicated", "wifi-speed-test/": "WiFi",
+          "internet-speed-test-pakistan/": "Internet in Pakistan", "ptcl-speed-test/": "PTCL",
+          "download/": "Apps & updates"}
+GUIDES = [("guides/speed-test-results/", "Speed test results explained", "What download, upload, ping and jitter mean, and good values."),
+          ("shared-vs-dedicated-internet/", "Shared vs dedicated internet", "The difference, how the score works and how to confirm with your ISP."),
+          ("ping-test/", "Ping, jitter and bufferbloat", "Good ping for gaming and calls, and how to lower it."),
+          ("my-ip/", "IP address, IPv6 and CGNAT", "Public vs private IP, static IP and shared public IPs."),
+          ("wifi-speed-test/", "Fix slow WiFi", "2.4 vs 5 GHz, router placement and quick fixes."),
+          ("internet-speed-test-pakistan/", "Internet speed in Pakistan", "Fiber, DSL and 4G, and why speed changes."),
+          ("ptcl-speed-test/", "PTCL speed test guide", "Test PTCL DSL and Flash Fiber and find the cause of slow speed.")]
 
 # --------------------------------------------------------------------- tool markup
 TOOL = """<div class="off" id="off">You are offline. Connect to the internet to run a speed test.</div>
@@ -80,6 +91,31 @@ dict(path="", tool=True, changefreq="weekly", priority="1.0",
  h1="Internet Speed Test",
  lead="Check your download and upload speed, ping and jitter in about 25 seconds. NexSpeed also shows your public IP, your ISP and whether your line behaves like a shared or a dedicated connection.",
  body="""
+<h2>More tools</h2>
+<div class="apps">
+  <a href="{rel}ping-test/"><b>Ping &amp; jitter test</b><span>Latency for gaming and calls</span></a>
+  <a href="{rel}my-ip/"><b>What is my IP</b><span>IPv4, IPv6, ISP, network and CGNAT</span></a>
+  <a href="{rel}shared-vs-dedicated-internet/"><b>Shared or dedicated?</b><span>Score your line out of 100</span></a>
+  <a href="{rel}guides/"><b>Guides</b><span>Understand your results and fix slow internet</span></a>
+  <a href="{rel}faq/"><b>FAQ</b><span>Answers to common questions</span></a>
+  <a href="{rel}download/"><b>Download the app</b><span>Android, Windows, Mac, Linux, iPhone</span></a>
+</div>
+""",
+ faq=[
+ ("Is NexSpeed free?", "Yes. The web speed test and the Android and Windows apps are free, with no sign-up."),
+ ("Why is my speed lower than my internet plan?", "Common reasons are Wi-Fi signal, other devices using the internet, an old router, a busy shared line at peak hours, or a problem on the ISP side. Test on a LAN cable with other devices idle, then compare with your plan."),
+ ("What is the difference between Mbps and MB/s?", "Internet speed is sold in megabits per second (Mbps). Downloads usually show megabytes per second (MB/s). One byte is 8 bits, so 40 Mbps is about 5 MB/s."),
+ ("Which server does NexSpeed use?", "The web test uses the nearest Cloudflare server, shown in the Test server row. The Android and Windows apps can also test against nearby ISP servers such as PTCL, Nayatel, Jazz and Zong."),
+ ("How much data does one test use?", "It depends on your speed. A 20 Mbps line uses about 40–60 MB per test; a 100 Mbps line uses about 200–250 MB. On mobile data, keep this in mind."),
+ ("Does the speed test work on mobile?", "Yes. It works in any modern browser on Android, iPhone and PC, and you can install it like an app from the browser menu."),
+ ]),
+
+dict(path="guides/speed-test-results/", tool=False, changefreq="monthly", priority="0.7", group="Speed test results",
+ title="Speed Test Results Explained: Download, Upload, Ping | NexSpeed",
+ desc="What download, upload, ping, jitter and ping under load mean, good values, how much speed you need, and how to get an accurate internet speed test.",
+ h1="Speed Test Results Explained",
+ lead="What each number in your speed test means, what good values look like, and how much speed you actually need.",
+ body="""
 <h2>How NexSpeed tests your internet</h2>
 <p>Press <b>Start test</b> and NexSpeed runs three steps against the nearest Cloudflare server:</p>
 <ol>
@@ -115,21 +151,9 @@ dict(path="", tool=True, changefreq="weekly", priority="1.0",
 <li>Run two or three tests at different times of day. A line that slows down every evening is usually shared and busy.</li>
 <li>Mbps (megabits) is not MB/s (megabytes). Divide Mbps by 8 to get MB/s: 40 Mbps ≈ 5 MB/s.</li>
 </ul>
-<h2>More tools</h2>
-<ul class="links">
-<li><a href="{rel}ping-test/">Ping &amp; jitter test</a></li><li><a href="{rel}my-ip/">What is my IP</a></li>
-<li><a href="{rel}shared-vs-dedicated-internet/">Shared vs dedicated check</a></li><li><a href="{rel}internet-speed-test-pakistan/">Speed test Pakistan</a></li>
-<li><a href="{rel}ptcl-speed-test/">PTCL speed test</a></li><li><a href="{rel}download/">Android &amp; Windows app</a></li>
-</ul>
+<p><a href="{rel}">Run the speed test →</a></p>
 """,
- faq=[
- ("Is NexSpeed free?", "Yes. The web speed test and the Android and Windows apps are free, with no sign-up."),
- ("Why is my speed lower than my internet plan?", "Common reasons are Wi-Fi signal, other devices using the internet, an old router, a busy shared line at peak hours, or a problem on the ISP side. Test on a LAN cable with other devices idle, then compare with your plan."),
- ("What is the difference between Mbps and MB/s?", "Internet speed is sold in megabits per second (Mbps). Downloads usually show megabytes per second (MB/s). One byte is 8 bits, so 40 Mbps is about 5 MB/s."),
- ("Which server does NexSpeed use?", "The web test uses the nearest Cloudflare server, shown in the Test server row. The Android and Windows apps can also test against nearby ISP servers such as PTCL, Nayatel, Jazz and Zong."),
- ("How much data does one test use?", "It depends on your speed. A 20 Mbps line uses about 40–60 MB per test; a 100 Mbps line uses about 200–250 MB. On mobile data, keep this in mind."),
- ("Does the speed test work on mobile?", "Yes. It works in any modern browser on Android, iPhone and PC, and you can install it like an app from the browser menu."),
- ]),
+ faq=[]),
 
 dict(path="ping-test/", tool=True, changefreq="monthly", priority="0.8",
  title="Ping Test & Jitter Test Online – Check Latency | NexSpeed",
@@ -373,6 +397,21 @@ dict(path="download/", tool=False, changefreq="monthly", priority="0.7",
  ]),
 ]
 
+PAGES += [
+dict(path="guides/", tool=False, changefreq="monthly", priority="0.7", faq=[],
+ title="Internet Guides: Speed, Ping, WiFi, IP & More | NexSpeed",
+ desc="Simple guides to understand your internet: speed test results, ping and jitter, shared vs dedicated lines, WiFi, IP addresses and CGNAT, PTCL and Pakistan.",
+ h1="Guides",
+ lead="Short, practical guides to understand your connection and fix slow internet.",
+ body='<div class="apps">' + "".join(f'<a href="{{rel}}{h}"><b>{t}</b><span>{d}</span></a>' for h, t, d in GUIDES) + '</div>'),
+dict(path="faq/", tool=False, faqpage=True, changefreq="monthly", priority="0.6", faq=[],
+ title="FAQ – Internet Speed Test Questions | NexSpeed",
+ desc="Answers about internet speed tests, ping and jitter, IP addresses and CGNAT, shared vs dedicated lines, WiFi, PTCL and the NexSpeed apps.",
+ h1="Frequently Asked Questions",
+ lead="Tap a question to see the answer.",
+ body=""),
+]
+
 # --------------------------------------------------------------------- templates
 def ver(rel_path):
     with open(os.path.join(ROOT, rel_path), "rb") as f:
@@ -400,9 +439,10 @@ def jsonld(p):
                   "operatingSystem": "Android, Windows, macOS, Linux, iOS", "downloadUrl": RELEASES, "isAccessibleForFree": True,
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                   "author": {"@type": "Organization", "name": "WSNex"}})
-    if p["faq"]:
+    if p.get("faqpage"):
         g.append({"@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]})
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for pg in PAGES for q, a in pg["faq"]]})
     if p["path"]:
         g.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Speed Test", "item": BASE + "/"},
@@ -415,13 +455,21 @@ def page(p):
     cur = ' aria-current="page"'
     nav = "".join(f'<li><a href="{rel}{h}"{cur if h == p["path"] else ""}>{esc(t)}</a></li>' for h, t in NAV)
     foot = "".join(f'<a href="{rel}{h}">{esc(t)}</a>' for h, t in FOOT)
-    crumbs = "" if not p["path"] else f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{rel}">Speed Test</a> › {esc(p["h1"])}</nav>'
+    mid = f'<a href="{rel}guides/">Guides</a> › ' if p["path"].startswith("guides/") and p["path"] != "guides/" else ""
+    crumbs = "" if not p["path"] else f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{rel}">Speed Test</a> › {mid}{esc(p["h1"])}</nav>'
     faq = ""
-    if p["faq"]:
-        faq = "<h2>Frequently asked questions</h2>" + "".join(
-            f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in p["faq"])
+    if p.get("faqpage"):
+        faq = '<ul class="links">' + "".join(
+            f'<li><a href="#{re.sub("[^a-z]+", "-", GROUPS[pg["path"]].lower()).strip("-")}">{esc(GROUPS[pg["path"]])}</a></li>'
+            for pg in PAGES if pg["faq"] and pg["path"] in GROUPS) + '</ul>'
+        for pg in PAGES:
+            if pg["faq"]:
+                faq += f'<h2 id="{re.sub("[^a-z]+", "-", GROUPS.get(pg["path"], "x").lower()).strip("-")}">{esc(GROUPS.get(pg["path"], pg["h1"]))}</h2>' + "".join(
+                    f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in pg["faq"])
+    elif p["path"] not in ("faq/",) and p.get("tool") is not None and p["h1"] != "Page not found":
+        faq = f'<p class="note">Have a question? See the <a href="{rel}faq/">FAQ</a>.</p>'
     tool = TOOL.replace("{rel}", rel) if p["tool"] else ""
-    apps = APP_CARDS.replace("{rel}", rel) if p["tool"] else ""
+    apps = APP_CARDS.replace("{rel}", rel) if p["tool"] and p["path"] != "" else ""
     body = p["body"].replace("{rel}", rel).replace("{releases}", RELEASES)
     script = f'<script src="{rel}assets/nexspeed.js?v={ver("assets/nexspeed.js")}" defer></script>'
     return f"""<!DOCTYPE html>
