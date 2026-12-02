@@ -97,9 +97,111 @@ jobs:
             app/NexSpeed-Windows.zip
             app/dist/NexSpeed-Setup.exe
 
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux build tools
+        working-directory: .
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Add missing Linux platform files
+        run: flutter create --org com.wsnex --project-name nexspeed --platforms=linux .
+      - run: flutter pub get
+      - name: Build
+        run: |
+          V="${APP_VERSION#v}"
+          flutter build linux --release --build-name="$V" --build-number="${{ github.run_number }}" --dart-define=APP_VERSION="$V"
+      - name: Package .tar.gz and .deb
+        run: |
+          V="${APP_VERSION#v}"; [ "$V" = "0.0.0" ] && V="0.0.1"
+          B=build/linux/x64/release/bundle
+          tar -czf NexSpeed-Linux-x64.tar.gz -C "$B" .
+          D=deb/nexspeed
+          mkdir -p $D/DEBIAN $D/opt/nexspeed $D/usr/bin $D/usr/share/applications $D/usr/share/icons/hicolor/512x512/apps
+          cp -r "$B"/. $D/opt/nexspeed/
+          ln -s /opt/nexspeed/nexspeed $D/usr/bin/nexspeed
+          cp ../assets/icon-512.png $D/usr/share/icons/hicolor/512x512/apps/nexspeed.png
+          printf '[Desktop Entry]\nName=NexSpeed\nComment=Internet speed test by WSNex\nExec=/opt/nexspeed/nexspeed\nIcon=nexspeed\nTerminal=false\nType=Application\nCategories=Network;Utility;\n' > $D/usr/share/applications/nexspeed.desktop
+          printf 'Package: nexspeed\nVersion: %s\nArchitecture: amd64\nMaintainer: WSNex <safyan12911@users.noreply.github.com>\nDepends: libgtk-3-0\nSection: net\nPriority: optional\nHomepage: https://nexspeed.github.io/\nDescription: NexSpeed internet speed test\n Download, upload, ping, jitter, IP, ISP and shared vs dedicated check.\n' "$V" > $D/DEBIAN/control
+          dpkg-deb --build --root-owner-group $D NexSpeed-Linux-x64.deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexSpeed-Linux
+          path: |
+            app/NexSpeed-Linux-x64.tar.gz
+            app/NexSpeed-Linux-x64.deb
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Add missing macOS platform files
+        run: flutter create --org com.wsnex --project-name nexspeed --platforms=macos .
+      - name: Allow network access (sandbox) and http test servers
+        run: |
+          for f in macos/Runner/Release.entitlements macos/Runner/DebugProfile.entitlements; do
+            /usr/libexec/PlistBuddy -c "Add :com.apple.security.network.client bool true" "$f" || /usr/libexec/PlistBuddy -c "Set :com.apple.security.network.client true" "$f"
+          done
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" macos/Runner/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" macos/Runner/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName NexSpeed" macos/Runner/Info.plist || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string NexSpeed" macos/Runner/Info.plist
+      - run: flutter pub get
+      - name: Build
+        run: |
+          V="${APP_VERSION#v}"
+          flutter build macos --release --build-name="$V" --build-number="${{ github.run_number }}" --dart-define=APP_VERSION="$V"
+      - name: Make .dmg
+        run: |
+          APP=$(ls -d build/macos/Build/Products/Release/*.app | head -1)
+          mkdir dmg && cp -R "$APP" dmg/NexSpeed.app && ln -s /Applications dmg/Applications
+          hdiutil create -volname NexSpeed -srcfolder dmg -ov -format UDZO NexSpeed-macOS.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexSpeed-macOS
+          path: app/NexSpeed-macOS.dmg
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Add missing iOS platform files
+        run: flutter create --org com.wsnex --project-name nexspeed --platforms=ios .
+      - name: App name and http test servers
+        run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName NexSpeed" ios/Runner/Info.plist || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string NexSpeed" ios/Runner/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" ios/Runner/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" ios/Runner/Info.plist || true
+      - run: flutter pub get
+      - name: Build (unsigned)
+        run: |
+          V="${APP_VERSION#v}"
+          flutter build ios --release --no-codesign --build-name="$V" --build-number="${{ github.run_number }}" --dart-define=APP_VERSION="$V"
+      - name: Make .ipa
+        run: |
+          mkdir Payload && cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr NexSpeed-iOS-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexSpeed-iOS
+          path: app/NexSpeed-iOS-unsigned.ipa
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [android, windows]
+    needs: [android, windows, linux, macos, ios]
     runs-on: ubuntu-latest
     defaults:
       run:

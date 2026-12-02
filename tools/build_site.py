@@ -325,16 +325,20 @@ dict(path="ptcl-speed-test/", tool=True, changefreq="monthly", priority="0.7",
  ]),
 
 dict(path="download/", tool=False, changefreq="monthly", priority="0.7",
- title="NexSpeed App – Speed Test for Android & Windows",
- desc="Free NexSpeed speed test app for Android (APK) and Windows. Test nearby ISP servers and check ping, jitter, IP, CGNAT and shared vs dedicated.",
+ title="NexSpeed App – Android, Windows, Mac, Linux & iPhone",
+ desc="Free NexSpeed speed test app for Android (APK), Windows, macOS, Linux and iPhone. Test nearby ISP servers, ping, jitter, IP, CGNAT and shared vs dedicated.",
  h1="Download the NexSpeed App",
- lead="Free speed test apps for Android and Windows. They do everything the website does, plus a few things a browser cannot.",
+ lead="Free speed test apps for Android, Windows, macOS, Linux and iPhone. They do everything the website does, plus a few things a browser cannot.",
  body="""
 <div class="apps">
   <a href="{releases}/download/app-arm64-v8a-release.apk"><b>Android APK (most phones)</b><span>arm64 — Android 5.0 and newer</span></a>
   <a href="{releases}/download/app-armeabi-v7a-release.apk"><b>Android APK (older phones)</b><span>armeabi-v7a — 32-bit phones</span></a>
   <a href="{releases}/download/NexSpeed-Setup.exe"><b>Windows installer</b><span>Windows 10 / 11, 64-bit — installs NexSpeed with a Start menu shortcut</span></a>
   <a href="{releases}/download/NexSpeed-Windows.zip"><b>Windows portable</b><span>No install — unzip and run nexspeed.exe</span></a>
+  <a href="{releases}/download/NexSpeed-macOS.dmg"><b>macOS (.dmg)</b><span>Open the DMG and drag NexSpeed to Applications</span></a>
+  <a href="{releases}/download/NexSpeed-Linux-x64.deb"><b>Linux (.deb)</b><span>Ubuntu, Debian, Mint — 64-bit</span></a>
+  <a href="{releases}/download/NexSpeed-Linux-x64.tar.gz"><b>Linux (.tar.gz)</b><span>Any 64-bit distro — extract and run ./nexspeed</span></a>
+  <a href="{releases}/download/NexSpeed-iOS-unsigned.ipa"><b>iPhone / iPad (.ipa)</b><span>For sideloading with AltStore or Sideloadly</span></a>
 </div>
 <p class="note">All files are on the <a href="{releases}">GitHub releases page</a>.</p>
 <h2>What the app adds</h2>
@@ -352,6 +356,12 @@ dict(path="download/", tool=False, changefreq="monthly", priority="0.7",
 <li>Open the file. If asked, allow "Install unknown apps" for your browser or file manager.</li>
 <li>Tap <b>Install</b>, then open NexSpeed.</li>
 </ol>
+<h2>Install on Mac, Linux and iPhone</h2>
+<ul>
+<li><b>macOS:</b> open the DMG and drag NexSpeed into Applications. The first time, right-click the app and choose <b>Open</b>, because the app is not yet notarized by Apple.</li>
+<li><b>Linux (.deb):</b> double-click the file, or run <code>sudo apt install ./NexSpeed-Linux-x64.deb</code>.</li>
+<li><b>iPhone / iPad:</b> Apple only allows apps from the App Store or sideloading. Install the IPA with AltStore or Sideloadly using your Apple ID — or simply add the website to your Home Screen from Safari (Share → Add to Home Screen).</li>
+</ul>
 <h2>Install the website as an app</h2>
 <p>On Android Chrome, open the <a href="{rel}">speed test</a> and choose <b>Add to Home screen</b>. On PC Chrome or Edge, click the install icon in the address bar. The website app opens without browser bars.</p>
 """,
@@ -387,7 +397,7 @@ def jsonld(p):
                   "description": p["desc"], "author": {"@type": "Organization", "name": "WSNex"}})
     if p["path"] == "download/":
         g.append({"@type": "SoftwareApplication", "name": SITE, "applicationCategory": "UtilitiesApplication",
-                  "operatingSystem": "Android, Windows", "downloadUrl": RELEASES, "isAccessibleForFree": True,
+                  "operatingSystem": "Android, Windows, macOS, Linux, iOS", "downloadUrl": RELEASES, "isAccessibleForFree": True,
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                   "author": {"@type": "Organization", "name": "WSNex"}})
     if p["faq"]:

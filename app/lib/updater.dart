@@ -42,6 +42,9 @@ bool isNewer(String a, String b) {
 /// Which release file belongs to this device.
 String _wantedAsset() {
   if (Platform.isWindows) return 'NexSpeed-Setup.exe';
+  if (Platform.isMacOS) return 'NexSpeed-macOS.dmg';
+  if (Platform.isLinux) return 'NexSpeed-Linux-x64.deb';
+  if (Platform.isIOS) return 'NexSpeed-iOS-unsigned.ipa';
   final v = Platform.version; // ends with: on "android_arm64"
   if (v.contains('android_arm64')) return 'app-arm64-v8a-release.apk';
   if (v.contains('android_x64')) return 'app-x86_64-release.apk';
@@ -87,8 +90,13 @@ Future<UpdateInfo?> checkForUpdate() async {
 /// Downloads the update with progress (0..1) and starts the installer.
 /// Android: opens the package installer. Windows: runs the setup and the app closes.
 Future<void> installUpdate(UpdateInfo u, void Function(double) onProgress) async {
-  if (u.assetUrl == null || !(Platform.isAndroid || Platform.isWindows)) {
+  if (u.assetUrl == null) {
     await openReleasesPage();
+    return;
+  }
+  if (!(Platform.isAndroid || Platform.isWindows)) {
+    // macOS / Linux / iOS: the browser downloads the new file
+    await launchUrl(Uri.parse(u.assetUrl!), mode: LaunchMode.externalApplication);
     return;
   }
   final dir = Platform.isAndroid
