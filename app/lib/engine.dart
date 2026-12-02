@@ -399,8 +399,27 @@ Future<PhaseResult> runUpload(TestServer s, void Function(double) onTick,
 }
 
 // ---------------------------------------------------------------- IP / network info
+String _cleanHolder(String h) => h
+    .replaceFirst(RegExp(r'^[A-Z0-9][A-Z0-9-]*-(AP|AS|NET|PK)\s+'), '')
+    .replaceFirst(RegExp(r'^AS\d+\s+'), '')
+    .replaceFirst(RegExp(r',\s*[A-Z]{2}$'), '')
+    .trim();
+
+/// Real owner of a network number, e.g. 9541 -> Cyber Internet Services (Pvt) Ltd.
+Future<String> asOwner(String asn) async {
+  final d = _json(await _safe(
+      getText('https://stat.ripe.net/data/as-overview/data.json?resource=AS$asn')));
+  final data = d['data'];
+  if (data is Map && data['holder'] != null) {
+    final h = _cleanHolder('${data['holder']}');
+    if (h.isNotEmpty) return h;
+  }
+  final o = '${_json(await _safe(getText('https://ipinfo.io/json')))['org'] ?? ''}';
+  if (o.startsWith('AS$asn')) return _cleanHolder(o.replaceFirst(RegExp(r'^AS\d+\s+'), ''));
+  return '';
+}
 class NetInfo {
-  String ip4 = '', ip6 = '', isp = '', asn = '', location = '', colo = '', proto = '';
+  String ip4 = '', ip6 = '', isp = '', asn = '', upstream = '', location = '', colo = '', proto = '';
   String linkType = '', natStatus = '';
   List<String> local = [];
 }
@@ -432,6 +451,7 @@ Future<NetInfo> fetchInfo() async {
   n.isp = '${meta['asOrganization'] ?? conn['isp'] ?? conn['org'] ?? 'Unknown'}';
   final asn = meta['asn'] ?? conn['asn'];
   n.asn = asn == null ? 'Unknown' : 'AS$asn';
+  if (asn != null) n.upstream = await asOwner('$asn');
   n.location = [
     meta['city'] ?? who['city'],
     meta['region'] ?? who['region'],

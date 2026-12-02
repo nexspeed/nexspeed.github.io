@@ -38,6 +38,13 @@ const nc=navigator.connection;
 function netLabel(){if(!nc){set('net','');return}const p=[];if(nc.type&&nc.type!=='unknown')p.push(nc.type);if(nc.effectiveType)p.push(nc.effectiveType.toUpperCase());if(nc.downlink)p.push('~'+nc.downlink+' Mbps est.');set('net',p.join(' · '))}
 netLabel();
 async function j(u,t=6000){const c=new AbortController();setTimeout(()=>c.abort(),t);const r=await fetch(u,{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;return r}
+/* Real owner of the network (ASN), e.g. AS9541 → Cyber Internet Services (Pvt) Ltd. */
+const cleanHolder=h=>String(h||'').replace(/^[A-Z0-9][A-Z0-9-]*-(AP|AS|NET|PK)\s+/,'').replace(/^AS\d+\s+/,'').replace(/,\s*[A-Z]{2}$/,'').trim();
+async function asName(asn){
+ try{const r=await j('https://stat.ripe.net/data/as-overview/data.json?resource=AS'+asn);const d=await r.json();const h=cleanHolder(d?.data?.holder);if(h)return h}catch(e){}
+ try{const r=await j('https://ipinfo.io/json');const d=await r.json();const o=String(d.org||'');if(o.startsWith('AS'+asn))return cleanHolder(o.replace(/^AS\d+\s+/,''))}catch(e){}
+ return '';
+}
 let meta={};
 async function loadInfo(){
  const [m,tr,v4,v6,who]=await Promise.allSettled([j(CF+'/meta').then(r=>r.json()),j(CF+'/cdn-cgi/trace').then(r=>r.text()),j('https://api.ipify.org?format=json').then(r=>r.json()),j('https://api64.ipify.org?format=json',4000).then(r=>r.json()),j('https://ipwho.is/').then(r=>r.json())]);
@@ -47,7 +54,8 @@ async function loadInfo(){
  const ip6r=v6.status==='fulfilled'?v6.value.ip:'';const ip6=ip6r&&ip6r.includes(':')?ip6r:(T.ip&&T.ip.includes(':')?T.ip:'');
  set('iV4',ip4||'Not detected');set('iV6',ip6||'Not available');
  const isp=M.asOrganization||W.connection?.isp||W.connection?.org||'Unknown';set('iIsp',isp);
- const asn=M.asn||W.connection?.asn;set('iAsn',asn?'AS'+asn:'Unknown');
+ const asn=M.asn||W.connection?.asn;set('iAsn',asn?'AS'+asn+' · looking up…':'Unknown');
+ if(asn)asName(asn).then(n=>{set('iAsn',n?n+' · AS'+asn:'AS'+asn);meta.upstream=n||''});
  set('iLoc',[M.city||W.city,M.region||W.region,M.country||W.country_code].filter(Boolean).join(', ')||'Unknown');
  const colo=(typeof M.colo==='string'?M.colo:M.colo?.iata)||T.colo||'';
  set('iSrv',colo?(IATA[colo]||colo)+' ('+colo+')':'Unknown');
@@ -132,7 +140,7 @@ $('go').onclick=async()=>{
   $('why').innerHTML=c.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'<li>Score: '+c.score+'/100</li>';
   const t=new Date().toLocaleString([], {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
   const h=getH();h.unshift({t,dl:d.mbps,up:u.mbps,ping:p.ping,jit:p.jitter,type:c.label.replace('Likely ','')});putH(h);renderH();
-  lastText=`NexSpeed result (${t})\nDownload: ${fmt(d.mbps)} Mbps\nUpload: ${fmt(u.mbps)} Mbps\nPing: ${p.ping.toFixed(0)} ms (under load ${lp.toFixed(0)} ms)\nJitter: ${p.jitter.toFixed(1)} ms\nLink: ${c.label} (${c.score}/100)\nISP: ${meta.isp||'-'} AS${meta.asn||'-'}\nIPv4: ${meta.ip4||'-'}\nIPv6: ${meta.ip6||'-'}\nServer: ${IATA[meta.colo]||meta.colo||'-'}`;
+  lastText=`NexSpeed result (${t})\nDownload: ${fmt(d.mbps)} Mbps\nUpload: ${fmt(u.mbps)} Mbps\nPing: ${p.ping.toFixed(0)} ms (under load ${lp.toFixed(0)} ms)\nJitter: ${p.jitter.toFixed(1)} ms\nLink: ${c.label} (${c.score}/100)\nISP: ${meta.isp||'-'}\nNetwork: ${meta.upstream||'-'} (AS${meta.asn||'-'})\nIPv4: ${meta.ip4||'-'}\nIPv6: ${meta.ip6||'-'}\nServer: ${IATA[meta.colo]||meta.colo||'-'}`;
  }catch(e){set('ph','Test failed — check connection');gauge(0)}
  b.disabled=false;b.textContent='Test again';netLabel();
 };
