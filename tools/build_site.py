@@ -333,7 +333,8 @@ dict(path="download/", tool=False, changefreq="monthly", priority="0.7",
 <div class="apps">
   <a href="{releases}/download/app-arm64-v8a-release.apk"><b>Android APK (most phones)</b><span>arm64 — Android 5.0 and newer</span></a>
   <a href="{releases}/download/app-armeabi-v7a-release.apk"><b>Android APK (older phones)</b><span>armeabi-v7a — 32-bit phones</span></a>
-  <a href="{releases}/download/NexSpeed-Windows.zip"><b>Windows app</b><span>Windows 10 / 11, 64-bit — unzip and run nexspeed.exe</span></a>
+  <a href="{releases}/download/NexSpeed-Setup.exe"><b>Windows installer</b><span>Windows 10 / 11, 64-bit — installs NexSpeed with a Start menu shortcut</span></a>
+  <a href="{releases}/download/NexSpeed-Windows.zip"><b>Windows portable</b><span>No install — unzip and run nexspeed.exe</span></a>
 </div>
 <p class="note">All files are on the <a href="{releases}">GitHub releases page</a>.</p>
 <h2>What the app adds</h2>
@@ -343,6 +344,7 @@ dict(path="download/", tool=False, changefreq="monthly", priority="0.7",
 <li><b>CGNAT check</b> — tells you if your public IP is shared with other customers.</li>
 <li><b>Local IP and network type</b> — Wi-Fi, mobile data or LAN.</li>
 <li>Download, upload, jitter, ping under load, shared vs dedicated score and test history.</li>
+<li><b>Automatic updates</b> — when a new version is released, the app shows an Update button and installs it in one tap.</li>
 </ul>
 <h2>How to install the Android APK</h2>
 <ol>
@@ -356,6 +358,7 @@ dict(path="download/", tool=False, changefreq="monthly", priority="0.7",
  faq=[
  ("Is the NexSpeed app free?", "Yes, both the Android and Windows apps are free with no ads or sign-up."),
  ("Is the APK safe?", "The app is built automatically from its public source code on GitHub. Android may warn about apps from outside the Play Store; that is normal for direct APK downloads."),
+ ("How do I update the app?", "Open NexSpeed. When a new version is out, an Update button appears at the top. Tap it and confirm the install. You can also tap Check for updates at the bottom of the app."),
  ("Does the app work offline?", "The app opens without internet, but a speed test always needs an internet connection."),
  ]),
 ]

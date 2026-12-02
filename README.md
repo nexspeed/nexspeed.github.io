@@ -32,6 +32,19 @@ To put them on the Download page, create a release tag:
 **Releases → Draft a new release → tag `v1.0.0` → Publish.** The workflow builds and attaches
 `app-arm64-v8a-release.apk`, `app-armeabi-v7a-release.apk` and `NexSpeed-Windows.zip`.
 
+## App updates (how it works)
+
+- The app checks the latest GitHub release when it opens. If the release tag (e.g. `v1.0.2`) is newer
+  than the installed app, it shows an **Update** button. Android downloads the right APK and opens the
+  installer; Windows downloads `NexSpeed-Setup.exe`, closes and updates itself.
+- To ship an update: change the code, push, then **Releases → Draft a new release → tag `v1.0.2` → Publish.**
+  Always use a higher number than the last release.
+- Android updates only install over the old app if every APK is signed with the **same key**.
+  The workflow signs with two repository secrets (Settings → Secrets and variables → Actions):
+  `ANDROID_KEYSTORE_B64` and `ANDROID_KEYSTORE_PASSWORD`. Key alias: `nexspeed`.
+  **Keep a private backup of the keystore and its password — never commit them. If they are lost,
+  users must uninstall once to get updates.**
+
 ## Edit pages / SEO
 
 ```bash

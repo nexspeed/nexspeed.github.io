@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'engine.dart';
 import 'widgets.dart';
+import 'updater.dart';
 
 void main() => runApp(const NexSpeedApp());
 
@@ -45,6 +46,10 @@ class _HomeState extends State<Home> {
   List<double> sDl = [], sUp = [];
   Verdict? verdict;
   List<HistItem> hist = [];
+  UpdateInfo? update;
+  double? updProgress; // null = not downloading
+  bool checkingUpdate = false;
+  String updMsg = '';
   String lastText = '';
 
   @override
@@ -53,6 +58,7 @@ class _HomeState extends State<Home> {
     _loadHist();
     _loadInfo();
     _loadServers();
+    _checkUpdate();
   }
 
   Future<void> _loadInfo() async {
@@ -235,6 +241,102 @@ class _HomeState extends State<Home> {
   }
 
   // ------------------------------------------------------------ sections
+  Future<void> _checkUpdate({bool manual = false}) async {
+    setState(() {
+      checkingUpdate = true;
+      updMsg = '';
+    });
+    final u = await checkForUpdate();
+    if (!mounted) return;
+    setState(() {
+      checkingUpdate = false;
+      update = u;
+      if (manual && u == null) updMsg = 'You have the latest version';
+    });
+  }
+
+  Future<void> _doUpdate() async {
+    final u = update;
+    if (u == null || updProgress != null) return;
+    setState(() => updProgress = 0);
+    try {
+      await installUpdate(u, (p) {
+        if (mounted) setState(() => updProgress = p);
+      });
+    } catch (_) {
+      if (mounted) setState(() => updMsg = 'Download failed — opening the download page');
+      await openReleasesPage();
+    } finally {
+      if (mounted) setState(() => updProgress = null);
+    }
+  }
+
+  Widget _updateBanner() {
+    final u = update!;
+    final notes = u.notes.split('\n').where((l) => l.trim().isNotEmpty).take(3).join('\n');
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0E2A33),
+        border: Border.all(color: C.dl),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(children: [
+        const Icon(Icons.system_update, color: C.dl),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Update available: v${u.version}',
+                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+            if (notes.isNotEmpty)
+              Text(notes,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: C.mut, fontSize: 12)),
+            if (updProgress != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: LinearProgressIndicator(
+                    value: updProgress == 0 ? null : updProgress,
+                    minHeight: 6,
+                    backgroundColor: C.line,
+                    color: C.dl),
+              ),
+          ]),
+        ),
+        const SizedBox(width: 10),
+        FilledButton(
+          onPressed: updProgress != null ? null : _doUpdate,
+          style: FilledButton.styleFrom(
+              backgroundColor: C.dl, foregroundColor: const Color(0xFF04222A)),
+          child: Text(updProgress == null
+              ? 'Update'
+              : '${((updProgress ?? 0) * 100).toStringAsFixed(0)}%'),
+        ),
+      ]),
+    );
+  }
+
+  Widget _footer() => Padding(
+        padding: const EdgeInsets.only(top: 6),
+        child: Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 6,
+          children: [
+            Text('NexSpeed v$appVersion · by WSNex',
+                style: const TextStyle(color: C.mut, fontSize: 12)),
+            TextButton(
+              onPressed: checkingUpdate ? null : () => _checkUpdate(manual: true),
+              child: Text(checkingUpdate ? 'Checking…' : 'Check for updates',
+                  style: const TextStyle(fontSize: 12)),
+            ),
+            if (updMsg.isNotEmpty)
+              Text(updMsg, style: const TextStyle(color: C.up, fontSize: 12)),
+          ],
+        ),
+      );
+
   Widget _header() {
     final i = info;
     return Row(children: [
@@ -500,6 +602,7 @@ class _HomeState extends State<Home> {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   _header(),
                   gap,
+                  if (update != null) ...[_updateBanner(), gap],
                   if (wide)
                     Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Expanded(
@@ -527,6 +630,7 @@ class _HomeState extends State<Home> {
                     gap,
                     _histCard(),
                   ],
+                  _footer(),
                 ]),
               ),
             ),

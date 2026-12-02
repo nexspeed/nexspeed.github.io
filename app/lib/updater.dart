@@ -1,0 +1,128 @@
+// NexSpeed in-app updater — checks GitHub Releases and installs the new version.
+// by WSNex
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:open_filex/open_filex.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+/// Set at build time by CI: --dart-define=APP_VERSION=1.0.1
+const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.0');
+const _repo = 'nexspeed/nexspeed.github.io';
+const releasesPage = 'https://github.com/$_repo/releases/latest';
+const _ua = 'NexSpeed/$appVersion (WSNex)';
+
+class UpdateInfo {
+  final String version; // e.g. 1.0.1
+  final String notes;
+  final String? assetUrl; // file for this device
+  final String? assetName;
+  final int size;
+  UpdateInfo(this.version, this.notes, this.assetUrl, this.assetName, this.size);
+}
+
+List<int> _parse(String v) => v
+    .replaceFirst(RegExp(r'^[vV]'), '')
+    .split(RegExp(r'[.+\-]'))
+    .take(3)
+    .map((p) => int.tryParse(p) ?? 0)
+    .toList();
+
+/// true when [a] is newer than [b]
+bool isNewer(String a, String b) {
+  final x = _parse(a), y = _parse(b);
+  for (var i = 0; i < 3; i++) {
+    final p = i < x.length ? x[i] : 0, q = i < y.length ? y[i] : 0;
+    if (p != q) return p > q;
+  }
+  return false;
+}
+
+/// Which release file belongs to this device.
+String _wantedAsset() {
+  if (Platform.isWindows) return 'NexSpeed-Setup.exe';
+  final v = Platform.version; // ends with: on "android_arm64"
+  if (v.contains('android_arm64')) return 'app-arm64-v8a-release.apk';
+  if (v.contains('android_x64')) return 'app-x86_64-release.apk';
+  return 'app-armeabi-v7a-release.apk';
+}
+
+/// Returns update info when a newer release exists, otherwise null.
+Future<UpdateInfo?> checkForUpdate() async {
+  final c = HttpClient()
+    ..userAgent = _ua
+    ..connectionTimeout = const Duration(seconds: 8);
+  try {
+    final req = await c
+        .getUrl(Uri.parse('https://api.github.com/repos/$_repo/releases/latest'))
+        .timeout(const Duration(seconds: 8));
+    req.headers.set('Accept', 'application/vnd.github+json');
+    final res = await req.close().timeout(const Duration(seconds: 10));
+    if (res.statusCode != 200) {
+      await res.drain<void>();
+      return null;
+    }
+    final j = jsonDecode(await res.transform(utf8.decoder).join()) as Map<String, dynamic>;
+    final tag = '${j['tag_name'] ?? ''}';
+    if (tag.isEmpty || !isNewer(tag, appVersion)) return null;
+    final want = _wantedAsset();
+    String? url, name;
+    var size = 0;
+    for (final a in (j['assets'] as List? ?? const [])) {
+      if (a is Map && a['name'] == want) {
+        url = '${a['browser_download_url']}';
+        name = '${a['name']}';
+        size = (a['size'] as num?)?.toInt() ?? 0;
+      }
+    }
+    return UpdateInfo(tag.replaceFirst(RegExp(r'^[vV]'), ''), '${j['body'] ?? ''}'.trim(), url, name, size);
+  } catch (_) {
+    return null;
+  } finally {
+    c.close(force: true);
+  }
+}
+
+/// Downloads the update with progress (0..1) and starts the installer.
+/// Android: opens the package installer. Windows: runs the setup and the app closes.
+Future<void> installUpdate(UpdateInfo u, void Function(double) onProgress) async {
+  if (u.assetUrl == null || !(Platform.isAndroid || Platform.isWindows)) {
+    await openReleasesPage();
+    return;
+  }
+  final dir = Platform.isAndroid
+      ? (await getExternalCacheDirectories())?.first ?? await getTemporaryDirectory()
+      : await getTemporaryDirectory();
+  final file = File('${dir.path}${Platform.pathSeparator}${u.assetName}');
+  final c = HttpClient()..userAgent = _ua;
+  try {
+    final req = await c.getUrl(Uri.parse(u.assetUrl!));
+    final res = await req.close(); // follows GitHub's redirect to the file
+    if (res.statusCode != 200) throw HttpException('HTTP ${res.statusCode}');
+    final total = res.contentLength > 0 ? res.contentLength : u.size;
+    final sink = file.openWrite();
+    var got = 0;
+    await for (final ch in res) {
+      sink.add(ch);
+      got += ch.length;
+      if (total > 0) onProgress(got / total);
+    }
+    await sink.close();
+  } finally {
+    c.close(force: true);
+  }
+  if (Platform.isAndroid) {
+    final r = await OpenFilex.open(file.path, type: 'application/vnd.android.package-archive');
+    if (r.type != ResultType.done) await openReleasesPage();
+  } else {
+    // Inno Setup installer: closes the running app, updates in place, starts it again.
+    await Process.start(file.path, ['/SILENT', '/CLOSEAPPLICATIONS', '/RESTARTAPPLICATIONS'],
+        mode: ProcessStartMode.detached);
+    exit(0);
+  }
+}
+
+Future<void> openReleasesPage() async {
+  await launchUrl(Uri.parse(releasesPage), mode: LaunchMode.externalApplication);
+}
