@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared vs Dedicated Internet: Test Your Line | NexSpeed</title>
+<meta name="description" content="Is your internet shared or dedicated? Get a score out of 100 from symmetry, jitter, ping under load and stability, and learn how shared and dedicated lines differ.">
+<link rel="canonical" href="https://safyan12911-a.github.io/nexspeed/shared-vs-dedicated-internet/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="WSNex">
+<meta name="theme-color" content="#0a0e13">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NexSpeed">
+<meta property="og:title" content="Shared vs Dedicated Internet: Test Your Line | NexSpeed">
+<meta property="og:description" content="Is your internet shared or dedicated? Get a score out of 100 from symmetry, jitter, ping under load and stability, and learn how shared and dedicated lines differ.">
+<meta property="og:url" content="https://safyan12911-a.github.io/nexspeed/shared-vs-dedicated-internet/">
+<meta property="og:image" content="https://safyan12911-a.github.io/nexspeed/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NexSpeed internet speed test">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shared vs Dedicated Internet: Test Your Line | NexSpeed">
+<meta name="twitter:description" content="Is your internet shared or dedicated? Get a score out of 100 from symmetry, jitter, ping under load and stability, and learn how shared and dedicated lines differ.">
+<meta name="twitter:image" content="https://safyan12911-a.github.io/nexspeed/assets/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://speed.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="../assets/nexspeed.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "NexSpeed – Shared vs Dedicated Internet Test", "url": "https://safyan12911-a.github.io/nexspeed/shared-vs-dedicated-internet/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Is your internet shared or dedicated? Get a score out of 100 from symmetry, jitter, ping under load and stability, and learn how shared and dedicated lines differ.", "author": {"@type": "Organization", "name": "WSNex"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can I check if my internet is shared or dedicated?", "acceptedAnswer": {"@type": "Answer", "text": "Run the NexSpeed test on a LAN cable at peak hours. Equal upload and download, low jitter, little extra ping under load and a steady speed point to a dedicated line. Confirm the CIR and SLA with your ISP."}}, {"@type": "Question", "name": "Is fiber internet dedicated?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. Most home fiber (FTTH/GPON) is shared between many users on the same PON port. Dedicated fiber is a separate business product."}}, {"@type": "Question", "name": "What is a contention ratio?", "acceptedAnswer": {"@type": "Answer", "text": "It is how many customers share the same bandwidth. A 1:8 ratio means up to eight customers share the capacity sold to each. Dedicated lines are 1:1."}}, {"@type": "Question", "name": "Why is my upload so much lower than download?", "acceptedAnswer": {"@type": "Answer", "text": "Most shared home plans are asymmetric by design. Dedicated lines are normally symmetric, with equal upload and download."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Speed Test", "item": "https://safyan12911-a.github.io/nexspeed/"}, {"@type": "ListItem", "position": 2, "name": "Shared vs Dedicated Internet Test", "item": "https://safyan12911-a.github.io/nexspeed/shared-vs-dedicated-internet/"}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="logo" href="../">Nex<b>Speed</b></a><nav aria-label="Main"><ul><li><a href="../">Speed Test</a></li><li><a href="../ping-test/">Ping Test</a></li><li><a href="../my-ip/">My IP</a></li><li><a href="../shared-vs-dedicated-internet/" aria-current="page">Shared vs Dedicated</a></li><li><a href="../wifi-speed-test/">WiFi Test</a></li><li><a href="../download/">Download App</a></li></ul></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Speed Test</a> › Shared vs Dedicated Internet Test</nav>
+<section class="hero"><h1>Shared vs Dedicated Internet Test</h1><p class="lead">Run the test to get a score out of 100 that shows whether your connection behaves like a shared broadband line or a dedicated internet line — with the reasons behind it.</p></section>
+<div class="off" id="off">You are offline. Connect to the internet to run a speed test.</div>
+<div class="top">
+  <div class="card gauge">
+    <svg viewBox="0 0 300 230" aria-hidden="true">
+      <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#22d3ee" id="gstop"/></linearGradient></defs>
+      <path id="trk" fill="none" stroke="#1d2833" stroke-width="16" stroke-linecap="round"/>
+      <path id="arc" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round"/>
+      <g id="ticks" font-size="10" fill="#93a3b4" text-anchor="middle"></g>
+    </svg>
+    <div class="gv" aria-live="polite"><div class="n" id="gn">0</div><div class="u">Mbps</div><div class="ph" id="ph">Ready</div></div>
+    <button id="go" type="button">Start test</button>
+  </div>
+  <div class="card">
+    <div class="stats" aria-live="polite">
+      <div class="st dl"><div class="k">Download</div><div class="v" id="vDl">—<small>Mbps</small></div></div>
+      <div class="st up"><div class="k">Upload</div><div class="v" id="vUp">—<small>Mbps</small></div></div>
+      <div class="st pg"><div class="k">Ping (idle)</div><div class="v" id="vPing">—<small>ms</small></div></div>
+      <div class="st pg"><div class="k">Jitter</div><div class="v" id="vJit">—<small>ms</small></div></div>
+      <div class="st"><div class="k">Ping under load</div><div class="v" id="vLoad">—<small>ms</small></div></div>
+      <div class="st"><div class="k">Data used</div><div class="v" id="vData">—<small>MB</small></div></div>
+    </div>
+    <canvas class="spark" id="spark" aria-hidden="true"></canvas>
+    <div class="note" id="net"></div>
+  </div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3>Connection &amp; server</h3>
+    <table class="info"><tbody>
+      <tr><td>Public IPv4</td><td id="iV4">…</td></tr>
+      <tr><td>Public IPv6</td><td id="iV6">…</td></tr>
+      <tr><td>ISP</td><td id="iIsp">…</td></tr>
+      <tr><td>ASN</td><td id="iAsn">…</td></tr>
+      <tr><td>Your location</td><td id="iLoc">…</td></tr>
+      <tr><td>Test server</td><td id="iSrv">…</td></tr>
+      <tr><td>Server network</td><td>Cloudflare edge</td></tr>
+      <tr><td>Protocol</td><td id="iProto">…</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h3>Link type: shared or dedicated?</h3>
+    <div class="verdict"><span class="badge" id="vb">Run a test</span><div class="meter"><i id="vm"></i></div></div>
+    <ul id="why"><li>Dedicated lines are usually symmetric (upload ≈ download), with steady speed, low jitter and little extra delay under load.</li></ul>
+    <div class="note">An estimate from your results — your ISP contract decides the real type. <a href="../shared-vs-dedicated-internet/">How this works</a></div>
+  </div>
+</div>
+<div class="card hist">
+  <div class="row"><h3 style="margin:0">Your recent tests</h3><div><button class="ghost" id="copy" type="button">Copy result</button> <button class="ghost" id="clr" type="button">Clear</button></div></div>
+  <table><thead><tr><th>Time</th><th>Down</th><th>Up</th><th>Ping</th><th>Jitter</th><th>Type</th></tr></thead><tbody id="hb"></tbody></table>
+</div>
+<article class="content">
+
+<h2>What is the difference?</h2>
+<p>A <b>shared</b> connection (most home fiber/GPON, DSL, cable and 4G plans) splits the ISP's capacity between many customers. The ratio of customers to capacity is called the <b>contention ratio</b>. When many people use it at once — usually in the evening — everyone slows down.</p>
+<p>A <b>dedicated</b> connection (often sold as DIA, leased line or "1:1") reserves the full bandwidth for you alone, usually with equal upload and download, a static IP and a service agreement (SLA).</p>
+<div class="tscroll"><table>
+<tr><th></th><th>Shared</th><th>Dedicated</th></tr>
+<tr><td>Bandwidth</td><td>Up to the plan speed, varies with load</td><td>Guaranteed (CIR)</td></tr>
+<tr><td>Upload vs download</td><td>Upload usually much lower</td><td>Usually equal (symmetric)</td></tr>
+<tr><td>Peak-hour slowdown</td><td>Common</td><td>Rare</td></tr>
+<tr><td>Static IP</td><td>Extra or not available; CGNAT common</td><td>Included</td></tr>
+<tr><td>SLA / uptime guarantee</td><td>No</td><td>Yes</td></tr>
+<tr><td>Price</td><td>Low</td><td>Several times higher per Mbps</td></tr>
+</table></div>
+<h2>How the NexSpeed score works</h2>
+<ul>
+<li><b>Symmetry (35 points)</b> — upload at 80% or more of download scores fully.</li>
+<li><b>Jitter (20 points)</b> — under 2 ms scores fully; above 6 ms scores nothing.</li>
+<li><b>Ping under load (20 points)</b> — less than 15 ms above idle ping scores fully.</li>
+<li><b>Stability (25 points)</b> — how steady the speed stayed during the 10-second tests.</li>
+</ul>
+<p>70+ means "likely dedicated", 40–69 "mixed / semi-dedicated", under 40 "likely shared". It is an estimate: a quiet shared line at 3 a.m. can look dedicated, and Wi-Fi can make a dedicated line look shared. For a fair result, test on a LAN cable at peak time (8–11 p.m.) and again in the morning.</p>
+<h2>How to confirm with your ISP</h2>
+<ul>
+<li>Ask for the <b>CIR</b> (committed information rate) and contention ratio in writing.</li>
+<li>Ask whether the plan includes an SLA and a static IP.</li>
+<li>Compare evening and morning results over a few days. A dedicated line should hardly change.</li>
+</ul>
+
+<div class="apps">
+  <a href="../download/"><b>Android app</b><span>More servers (PTCL, Nayatel, Jazz, Zong…), CGNAT check, local IP — free APK</span></a>
+  <a href="../download/"><b>Windows app</b><span>Same tests on your PC, no browser needed — free</span></a>
+</div>
+<h2>Frequently asked questions</h2><details><summary>How can I check if my internet is shared or dedicated?</summary><p>Run the NexSpeed test on a LAN cable at peak hours. Equal upload and download, low jitter, little extra ping under load and a steady speed point to a dedicated line. Confirm the CIR and SLA with your ISP.</p></details><details><summary>Is fiber internet dedicated?</summary><p>Not always. Most home fiber (FTTH/GPON) is shared between many users on the same PON port. Dedicated fiber is a separate business product.</p></details><details><summary>What is a contention ratio?</summary><p>It is how many customers share the same bandwidth. A 1:8 ratio means up to eight customers share the capacity sold to each. Dedicated lines are 1:1.</p></details><details><summary>Why is my upload so much lower than download?</summary><p>Most shared home plans are asymmetric by design. Dedicated lines are normally symmetric, with equal upload and download.</p></details>
+</article>
+</main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="../">Speed Test</a><a href="../ping-test/">Ping Test</a><a href="../my-ip/">My IP</a><a href="../shared-vs-dedicated-internet/">Shared vs Dedicated</a><a href="../wifi-speed-test/">WiFi Test</a><a href="../download/">Download App</a><a href="../internet-speed-test-pakistan/">Speed Test Pakistan</a><a href="../ptcl-speed-test/">PTCL Speed Test</a></nav>
+<div>© 2026 WSNex · NexSpeed is independent and not affiliated with any ISP. Test servers by Cloudflare; IP data from Cloudflare, ipify and ipwho.is.</div></div></footer>
+<script src="../assets/nexspeed.js" defer></script>
+</body>
+</html>

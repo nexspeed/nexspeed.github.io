@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Internet Speed Test: Download, Upload, Ping | NexSpeed</title>
+<meta name="description" content="Free internet speed test. Check download and upload speed, ping, jitter, your IP and ISP, and see if your connection is shared or dedicated. No app needed.">
+<link rel="canonical" href="https://safyan12911-a.github.io/nexspeed/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="WSNex">
+<meta name="theme-color" content="#0a0e13">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NexSpeed">
+<meta property="og:title" content="Internet Speed Test: Download, Upload, Ping | NexSpeed">
+<meta property="og:description" content="Free internet speed test. Check download and upload speed, ping, jitter, your IP and ISP, and see if your connection is shared or dedicated. No app needed.">
+<meta property="og:url" content="https://safyan12911-a.github.io/nexspeed/">
+<meta property="og:image" content="https://safyan12911-a.github.io/nexspeed/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NexSpeed internet speed test">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Internet Speed Test: Download, Upload, Ping | NexSpeed">
+<meta name="twitter:description" content="Free internet speed test. Check download and upload speed, ping, jitter, your IP and ISP, and see if your connection is shared or dedicated. No app needed.">
+<meta name="twitter:image" content="https://safyan12911-a.github.io/nexspeed/assets/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://speed.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="assets/nexspeed.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://safyan12911-a.github.io/nexspeed/#website", "url": "https://safyan12911-a.github.io/nexspeed/", "name": "NexSpeed", "publisher": {"@id": "https://safyan12911-a.github.io/nexspeed/#org"}, "inLanguage": "en"}, {"@type": "Organization", "@id": "https://safyan12911-a.github.io/nexspeed/#org", "name": "WSNex", "url": "https://safyan12911-a.github.io/nexspeed/", "logo": "https://safyan12911-a.github.io/nexspeed/assets/icon-512.png"}, {"@type": "WebApplication", "name": "NexSpeed – Internet Speed Test", "url": "https://safyan12911-a.github.io/nexspeed/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free internet speed test. Check download and upload speed, ping, jitter, your IP and ISP, and see if your connection is shared or dedicated. No app needed.", "author": {"@type": "Organization", "name": "WSNex"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is NexSpeed free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The web speed test and the Android and Windows apps are free, with no sign-up."}}, {"@type": "Question", "name": "Why is my speed lower than my internet plan?", "acceptedAnswer": {"@type": "Answer", "text": "Common reasons are Wi-Fi signal, other devices using the internet, an old router, a busy shared line at peak hours, or a problem on the ISP side. Test on a LAN cable with other devices idle, then compare with your plan."}}, {"@type": "Question", "name": "What is the difference between Mbps and MB/s?", "acceptedAnswer": {"@type": "Answer", "text": "Internet speed is sold in megabits per second (Mbps). Downloads usually show megabytes per second (MB/s). One byte is 8 bits, so 40 Mbps is about 5 MB/s."}}, {"@type": "Question", "name": "Which server does NexSpeed use?", "acceptedAnswer": {"@type": "Answer", "text": "The web test uses the nearest Cloudflare server, shown in the Test server row. The Android and Windows apps can also test against nearby ISP servers such as PTCL, Nayatel, Jazz and Zong."}}, {"@type": "Question", "name": "How much data does one test use?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your speed. A 20 Mbps line uses about 40–60 MB per test; a 100 Mbps line uses about 200–250 MB. On mobile data, keep this in mind."}}, {"@type": "Question", "name": "Does the speed test work on mobile?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works in any modern browser on Android, iPhone and PC, and you can install it like an app from the browser menu."}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="logo" href="">Nex<b>Speed</b></a><nav aria-label="Main"><ul><li><a href="" aria-current="page">Speed Test</a></li><li><a href="ping-test/">Ping Test</a></li><li><a href="my-ip/">My IP</a></li><li><a href="shared-vs-dedicated-internet/">Shared vs Dedicated</a></li><li><a href="wifi-speed-test/">WiFi Test</a></li><li><a href="download/">Download App</a></li></ul></nav></div></header>
+<main class="wrap">
+
+<section class="hero"><h1>Internet Speed Test</h1><p class="lead">Check your download and upload speed, ping and jitter in about 25 seconds. NexSpeed also shows your public IP, your ISP and whether your line behaves like a shared or a dedicated connection.</p></section>
+<div class="off" id="off">You are offline. Connect to the internet to run a speed test.</div>
+<div class="top">
+  <div class="card gauge">
+    <svg viewBox="0 0 300 230" aria-hidden="true">
+      <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#22d3ee" id="gstop"/></linearGradient></defs>
+      <path id="trk" fill="none" stroke="#1d2833" stroke-width="16" stroke-linecap="round"/>
+      <path id="arc" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round"/>
+      <g id="ticks" font-size="10" fill="#93a3b4" text-anchor="middle"></g>
+    </svg>
+    <div class="gv" aria-live="polite"><div class="n" id="gn">0</div><div class="u">Mbps</div><div class="ph" id="ph">Ready</div></div>
+    <button id="go" type="button">Start test</button>
+  </div>
+  <div class="card">
+    <div class="stats" aria-live="polite">
+      <div class="st dl"><div class="k">Download</div><div class="v" id="vDl">—<small>Mbps</small></div></div>
+      <div class="st up"><div class="k">Upload</div><div class="v" id="vUp">—<small>Mbps</small></div></div>
+      <div class="st pg"><div class="k">Ping (idle)</div><div class="v" id="vPing">—<small>ms</small></div></div>
+      <div class="st pg"><div class="k">Jitter</div><div class="v" id="vJit">—<small>ms</small></div></div>
+      <div class="st"><div class="k">Ping under load</div><div class="v" id="vLoad">—<small>ms</small></div></div>
+      <div class="st"><div class="k">Data used</div><div class="v" id="vData">—<small>MB</small></div></div>
+    </div>
+    <canvas class="spark" id="spark" aria-hidden="true"></canvas>
+    <div class="note" id="net"></div>
+  </div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <h3>Connection &amp; server</h3>
+    <table class="info"><tbody>
+      <tr><td>Public IPv4</td><td id="iV4">…</td></tr>
+      <tr><td>Public IPv6</td><td id="iV6">…</td></tr>
+      <tr><td>ISP</td><td id="iIsp">…</td></tr>
+      <tr><td>ASN</td><td id="iAsn">…</td></tr>
+      <tr><td>Your location</td><td id="iLoc">…</td></tr>
+      <tr><td>Test server</td><td id="iSrv">…</td></tr>
+      <tr><td>Server network</td><td>Cloudflare edge</td></tr>
+      <tr><td>Protocol</td><td id="iProto">…</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h3>Link type: shared or dedicated?</h3>
+    <div class="verdict"><span class="badge" id="vb">Run a test</span><div class="meter"><i id="vm"></i></div></div>
+    <ul id="why"><li>Dedicated lines are usually symmetric (upload ≈ download), with steady speed, low jitter and little extra delay under load.</li></ul>
+    <div class="note">An estimate from your results — your ISP contract decides the real type. <a href="shared-vs-dedicated-internet/">How this works</a></div>
+  </div>
+</div>
+<div class="card hist">
+  <div class="row"><h3 style="margin:0">Your recent tests</h3><div><button class="ghost" id="copy" type="button">Copy result</button> <button class="ghost" id="clr" type="button">Clear</button></div></div>
+  <table><thead><tr><th>Time</th><th>Down</th><th>Up</th><th>Ping</th><th>Jitter</th><th>Type</th></tr></thead><tbody id="hb"></tbody></table>
+</div>
+<article class="content">
+
+<h2>How NexSpeed tests your internet</h2>
+<p>Press <b>Start test</b> and NexSpeed runs three steps against the nearest Cloudflare server:</p>
+<ol>
+<li><b>Ping and jitter</b> — 20 small requests measure how fast the server answers and how much that time jumps around.</li>
+<li><b>Download</b> — six parallel streams pull data for 10 seconds. The first 1.5 seconds are ignored so a slow start does not drag your result down.</li>
+<li><b>Upload</b> — four parallel streams send data for 10 seconds, measured the same way.</li>
+</ol>
+<p>During the download, NexSpeed keeps pinging the server. The difference between idle ping and <b>ping under load</b> shows congestion on your line (often called bufferbloat).</p>
+<h2>What your results mean</h2>
+<div class="tscroll"><table>
+<tr><th>Result</th><th>What it measures</th><th>Good value</th></tr>
+<tr><td>Download</td><td>How fast data reaches you: streaming, browsing, downloads</td><td>Close to your plan speed</td></tr>
+<tr><td>Upload</td><td>How fast you send data: video calls, cloud backup, CCTV, live streams</td><td>Close to your plan; equal to download on dedicated lines</td></tr>
+<tr><td>Ping</td><td>Round-trip time to the server</td><td>Under 30 ms to a local server</td></tr>
+<tr><td>Jitter</td><td>How much ping changes from moment to moment</td><td>Under 5 ms for calls and games</td></tr>
+<tr><td>Ping under load</td><td>Ping while your line is busy</td><td>Less than 30 ms above idle ping</td></tr>
+</table></div>
+<h2>How much speed do you need?</h2>
+<div class="tscroll"><table>
+<tr><th>Use</th><th>Rough speed per user or device</th></tr>
+<tr><td>Browsing, WhatsApp, email</td><td>2–5 Mbps</td></tr>
+<tr><td>HD video (YouTube, Netflix)</td><td>5–8 Mbps</td></tr>
+<tr><td>4K video</td><td>15–25 Mbps</td></tr>
+<tr><td>Video calls (Zoom, Meet, Teams)</td><td>3–5 Mbps down and up</td></tr>
+<tr><td>Online gaming</td><td>5 Mbps is enough — low ping and jitter matter more</td></tr>
+<tr><td>Home office with several people</td><td>25–50 Mbps, with good upload</td></tr>
+</table></div>
+<p>Add these up for everyone using the internet at the same time.</p>
+<h2>Tips for an accurate result</h2>
+<ul>
+<li>Use a LAN cable if you can. Wi-Fi often hides your real line speed — try our <a href="wifi-speed-test/">WiFi speed test guide</a>.</li>
+<li>Pause downloads, updates, CCTV uploads and streaming on other devices.</li>
+<li>Run two or three tests at different times of day. A line that slows down every evening is usually shared and busy.</li>
+<li>Mbps (megabits) is not MB/s (megabytes). Divide Mbps by 8 to get MB/s: 40 Mbps ≈ 5 MB/s.</li>
+</ul>
+<h2>More tools</h2>
+<ul class="links">
+<li><a href="ping-test/">Ping &amp; jitter test</a></li><li><a href="my-ip/">What is my IP</a></li>
+<li><a href="shared-vs-dedicated-internet/">Shared vs dedicated check</a></li><li><a href="internet-speed-test-pakistan/">Speed test Pakistan</a></li>
+<li><a href="ptcl-speed-test/">PTCL speed test</a></li><li><a href="download/">Android &amp; Windows app</a></li>
+</ul>
+
+<div class="apps">
+  <a href="download/"><b>Android app</b><span>More servers (PTCL, Nayatel, Jazz, Zong…), CGNAT check, local IP — free APK</span></a>
+  <a href="download/"><b>Windows app</b><span>Same tests on your PC, no browser needed — free</span></a>
+</div>
+<h2>Frequently asked questions</h2><details><summary>Is NexSpeed free?</summary><p>Yes. The web speed test and the Android and Windows apps are free, with no sign-up.</p></details><details><summary>Why is my speed lower than my internet plan?</summary><p>Common reasons are Wi-Fi signal, other devices using the internet, an old router, a busy shared line at peak hours, or a problem on the ISP side. Test on a LAN cable with other devices idle, then compare with your plan.</p></details><details><summary>What is the difference between Mbps and MB/s?</summary><p>Internet speed is sold in megabits per second (Mbps). Downloads usually show megabytes per second (MB/s). One byte is 8 bits, so 40 Mbps is about 5 MB/s.</p></details><details><summary>Which server does NexSpeed use?</summary><p>The web test uses the nearest Cloudflare server, shown in the Test server row. The Android and Windows apps can also test against nearby ISP servers such as PTCL, Nayatel, Jazz and Zong.</p></details><details><summary>How much data does one test use?</summary><p>It depends on your speed. A 20 Mbps line uses about 40–60 MB per test; a 100 Mbps line uses about 200–250 MB. On mobile data, keep this in mind.</p></details><details><summary>Does the speed test work on mobile?</summary><p>Yes. It works in any modern browser on Android, iPhone and PC, and you can install it like an app from the browser menu.</p></details>
+</article>
+</main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="">Speed Test</a><a href="ping-test/">Ping Test</a><a href="my-ip/">My IP</a><a href="shared-vs-dedicated-internet/">Shared vs Dedicated</a><a href="wifi-speed-test/">WiFi Test</a><a href="download/">Download App</a><a href="internet-speed-test-pakistan/">Speed Test Pakistan</a><a href="ptcl-speed-test/">PTCL Speed Test</a></nav>
+<div>© 2026 WSNex · NexSpeed is independent and not affiliated with any ISP. Test servers by Cloudflare; IP data from Cloudflare, ipify and ipwho.is.</div></div></footer>
+<script src="assets/nexspeed.js" defer></script>
+</body>
+</html>
