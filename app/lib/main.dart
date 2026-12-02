@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'engine.dart';
 import 'widgets.dart';
 import 'updater.dart';
+import 'about.dart';
 
 void main() => runApp(const NexSpeedApp());
 
@@ -324,8 +325,11 @@ class _HomeState extends State<Home> {
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 6,
           children: [
-            Text('NexSpeed v$appVersion · by WSNex',
-                style: const TextStyle(color: C.mut, fontSize: 12)),
+            TextButton(
+              onPressed: _openAbout,
+              child: const Text('NexSpeed v$appVersion · by WSNex',
+                  style: TextStyle(color: C.mut, fontSize: 12)),
+            ),
             TextButton(
               onPressed: checkingUpdate ? null : () => _checkUpdate(manual: true),
               child: Text(checkingUpdate ? 'Checking…' : 'Check for updates',
@@ -336,6 +340,12 @@ class _HomeState extends State<Home> {
           ],
         ),
       );
+
+  Future<void> _openAbout() async {
+    final check = await Navigator.push<bool>(
+        context, MaterialPageRoute(builder: (_) => const AboutScreen()));
+    if (check == true && mounted) _checkUpdate(manual: true);
+  }
 
   Widget _header() {
     final i = info;
@@ -351,6 +361,12 @@ class _HomeState extends State<Home> {
       ),
       Text(i == null ? 'Detecting…' : i.linkType,
           style: const TextStyle(color: C.mut, fontSize: 12)),
+      IconButton(
+        tooltip: 'About',
+        visualDensity: VisualDensity.compact,
+        icon: const Icon(Icons.info_outline, color: C.mut),
+        onPressed: _openAbout,
+      ),
     ]);
   }
 

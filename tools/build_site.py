@@ -426,7 +426,7 @@ def jsonld(p):
     if p["path"] == "":
         g.append({"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": SITE,
                   "publisher": {"@id": BASE + "/#org"}, "inLanguage": "en"})
-        g.append({"@type": "Organization", "@id": BASE + "/#org", "name": "WSNex", "url": BASE + "/",
+        g.append({"@type": "Organization", "@id": BASE + "/#org", "name": "WSNex", "url": "https://wsnex.github.io/",
                   "logo": BASE + "/assets/icon-512.png"})
     if p["tool"]:
         g.append({"@type": "WebApplication", "name": f"{SITE} – {p['h1']}", "url": url,
@@ -519,7 +519,7 @@ def page(p):
 </article>
 </main>
 <footer><div class="wrap"><nav aria-label="Footer">{foot}</nav>
-<div>© {datetime.date.today().year} WSNex · NexSpeed is independent and not affiliated with any ISP. Test servers by Cloudflare; IP data from Cloudflare, ipify and ipwho.is.</div></div></footer>
+<div>© {datetime.date.today().year} <a href="https://wsnex.github.io/">WSNex</a> software house · NexSpeed is independent and not affiliated with any ISP. Test servers by Cloudflare; IP data from Cloudflare, ipify and ipwho.is.</div></div></footer>
 {script}
 </body>
 </html>
