@@ -33,6 +33,13 @@ jobs:
           cache: true
       - name: Add missing Android platform files
         run: flutter create --org com.wsnex --project-name nexspeed --platforms=android .
+      - name: Updater needs androidx.core (FileProvider)
+        run: |
+          if [ -f android/app/build.gradle.kts ]; then
+            printf '\ndependencies {\n    implementation("androidx.core:core-ktx:1.13.1")\n}\n' >> android/app/build.gradle.kts
+          else
+            printf "\ndependencies {\n    implementation 'androidx.core:core-ktx:1.13.1'\n}\n" >> android/app/build.gradle
+          fi
       - run: flutter pub get
       - name: App icon
         run: dart run flutter_launcher_icons -f icons/android.yaml

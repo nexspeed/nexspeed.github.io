@@ -259,14 +259,16 @@ class _HomeState extends State<Home> {
   Future<void> _doUpdate() async {
     final u = update;
     if (u == null || updProgress != null) return;
-    setState(() => updProgress = 0);
+    setState(() {
+      updProgress = 0;
+      updMsg = '';
+    });
     try {
       await installUpdate(u, (p) {
         if (mounted) setState(() => updProgress = p);
       });
-    } catch (_) {
-      if (mounted) setState(() => updMsg = 'Download failed — opening the download page');
-      await openReleasesPage();
+    } catch (e) {
+      if (mounted) setState(() => updMsg = e is UpdateError ? e.message : 'Update failed: $e');
     } finally {
       if (mounted) setState(() => updProgress = null);
     }
@@ -294,6 +296,20 @@ class _HomeState extends State<Home> {
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(color: C.mut, fontSize: 12)),
+            if (updMsg.isNotEmpty && updProgress == null)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  Text(updMsg, style: const TextStyle(color: C.pg, fontSize: 12)),
+                  TextButton(
+                    onPressed: openReleasesPage,
+                    style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        minimumSize: const Size(0, 30)),
+                    child: const Text('Download page', style: TextStyle(fontSize: 12)),
+                  ),
+                ]),
+              ),
             if (updProgress != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),

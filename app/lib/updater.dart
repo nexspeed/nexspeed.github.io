@@ -3,7 +3,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:open_filex/open_filex.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -12,6 +12,26 @@ const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.0');
 const _repo = 'nexspeed/nexspeed.github.io';
 const releasesPage = 'https://github.com/$_repo/releases/latest';
 const _ua = 'NexSpeed/$appVersion (WSNex)';
+const _installer = MethodChannel('nexspeed/installer');
+
+/// Shown to the user when an update step fails.
+class UpdateError implements Exception {
+  final String message;
+  UpdateError(this.message);
+  @override
+  String toString() => message;
+}
+
+/// Android 8+: NexSpeed needs "Install unknown apps". Opens the setting and waits up to 2 minutes.
+Future<void> _ensureInstallPermission() async {
+  if (await _installer.invokeMethod<bool>('canInstall') == true) return;
+  await _installer.invokeMethod('openInstallSettings');
+  for (var i = 0; i < 120; i++) {
+    await Future.delayed(const Duration(seconds: 1));
+    if (await _installer.invokeMethod<bool>('canInstall') == true) return;
+  }
+  throw UpdateError('Allow "Install unknown apps" for NexSpeed, then tap Update again.');
+}
 
 class UpdateInfo {
   final String version; // e.g. 1.0.1
@@ -99,15 +119,16 @@ Future<void> installUpdate(UpdateInfo u, void Function(double) onProgress) async
     await launchUrl(Uri.parse(u.assetUrl!), mode: LaunchMode.externalApplication);
     return;
   }
-  final dir = Platform.isAndroid
-      ? (await getExternalCacheDirectories())?.first ?? await getTemporaryDirectory()
-      : await getTemporaryDirectory();
+  if (Platform.isAndroid) await _ensureInstallPermission();
+  final tmp = await getTemporaryDirectory();
+  final dir = Directory('${tmp.path}${Platform.pathSeparator}updates');
+  await dir.create(recursive: true);
   final file = File('${dir.path}${Platform.pathSeparator}${u.assetName}');
   final c = HttpClient()..userAgent = _ua;
   try {
     final req = await c.getUrl(Uri.parse(u.assetUrl!));
     final res = await req.close(); // follows GitHub's redirect to the file
-    if (res.statusCode != 200) throw HttpException('HTTP ${res.statusCode}');
+    if (res.statusCode != 200) throw UpdateError('Download failed (HTTP ${res.statusCode}). Try again.');
     final total = res.contentLength > 0 ? res.contentLength : u.size;
     final sink = file.openWrite();
     var got = 0;
@@ -120,9 +141,15 @@ Future<void> installUpdate(UpdateInfo u, void Function(double) onProgress) async
   } finally {
     c.close(force: true);
   }
+  if (u.size > 0 && await file.length() != u.size) {
+    throw UpdateError('Download was incomplete. Check your internet and try again.');
+  }
   if (Platform.isAndroid) {
-    final r = await OpenFilex.open(file.path, type: 'application/vnd.android.package-archive');
-    if (r.type != ResultType.done) await openReleasesPage();
+    try {
+      await _installer.invokeMethod('install', {'path': file.path});
+    } on PlatformException catch (e) {
+      throw UpdateError('Could not open the installer: ${e.message ?? e.code}');
+    }
   } else {
     // Inno Setup installer: closes the running app, updates in place, starts it again.
     await Process.start(file.path, ['/SILENT', '/CLOSEAPPLICATIONS', '/RESTARTAPPLICATIONS'],
