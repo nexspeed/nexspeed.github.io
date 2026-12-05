@@ -58,7 +58,8 @@ TOOL = """<div class="off" id="off">You are offline. Connect to the internet to 
     <table class="info"><tbody>
       <tr><td>Public IPv4</td><td id="iV4">…</td></tr>
       <tr><td>Public IPv6</td><td id="iV6">…</td></tr>
-      <tr><td>ISP (IP owner)</td><td id="iIsp">…</td></tr>
+      <tr><td>ISP</td><td id="iIsp">…</td></tr>
+      <tr id="rReg" hidden><td>IP registered to</td><td id="iReg"></td></tr>
       <tr><td>Network / upstream</td><td id="iAsn">…</td></tr>
       <tr><td>Your location</td><td id="iLoc">…</td></tr>
       <tr><td>Test server</td><td id="iSrv">…</td></tr>

@@ -432,7 +432,7 @@ Future<String> asOwner(String asn) async {
   return '';
 }
 class NetInfo {
-  String ip4 = '', ip6 = '', isp = '', asn = '', upstream = '', location = '', colo = '', proto = '';
+  String ip4 = '', ip6 = '', isp = '', registeredTo = '', asn = '', upstream = '', location = '', colo = '', proto = '';
   String linkType = '', natStatus = '';
   List<String> local = [];
 }
@@ -445,6 +445,8 @@ Future<NetInfo> fetchInfo() async {
   final v6F = _safe(getText('https://api6.ipify.org?format=json',
       timeout: const Duration(seconds: 5)));
   final whoF = _safe(getText('https://ipwho.is/'));
+  // Ookla's own ISP database (same name the Speedtest app shows)
+  final ooklaF = _safe(getText('https://www.speedtest.net/speedtest-config.php'));
   final ifF = _safe(NetworkInterface.list(
       includeLoopback: false, type: InternetAddressType.any));
 
@@ -463,6 +465,11 @@ Future<NetInfo> fetchInfo() async {
   n.ip6 = v6.contains(':') ? v6 : (tip.contains(':') ? tip : '');
   n.isp = '${meta['asOrganization'] ?? conn['isp'] ?? conn['org'] ?? 'Unknown'}';
   n.isp = ispAlias[n.isp] ?? n.isp;
+  n.registeredTo = n.isp;
+  final ookla = await ooklaF;
+  final om = ookla == null ? null : RegExp(r'<client\b[^>]*\bisp="([^"]*)"').firstMatch(ookla);
+  final ooklaIsp = om?.group(1)?.trim() ?? '';
+  if (ooklaIsp.isNotEmpty) n.isp = ooklaIsp;
   final asn = meta['asn'] ?? conn['asn'];
   n.asn = asn == null ? 'Unknown' : 'AS$asn';
   if (asn != null) n.upstream = await asOwner('$asn');

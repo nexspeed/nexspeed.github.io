@@ -56,7 +56,9 @@ async function loadInfo(){
  const ip4=v4.status==='fulfilled'?v4.value.ip:(T.ip&&T.ip.includes('.')?T.ip:'');
  const ip6r=v6.status==='fulfilled'?v6.value.ip:'';const ip6=ip6r&&ip6r.includes(':')?ip6r:(T.ip&&T.ip.includes(':')?T.ip:'');
  set('iV4',ip4||'Not detected');set('iV6',ip6||'Not available');
- let isp=M.asOrganization||W.connection?.isp||W.connection?.org||'Unknown';isp=ISP_ALIAS[isp]||isp;set('iIsp',isp);
+ let isp=M.asOrganization||W.connection?.isp||W.connection?.org||'Unknown';isp=ISP_ALIAS[isp]||isp;
+ // Ookla's ISP name, when the browser is allowed to read it
+ j('https://www.speedtest.net/speedtest-config.php',5000).then(r=>r.text()).then(x=>{const m=/<client\b[^>]*\bisp="([^"]*)"/.exec(x);const o=m&&m[1].trim();if(o&&o!==isp){set('iIsp',o);set('iReg',isp);$('rReg').hidden=false;meta.isp=o;meta.reg=isp}}).catch(()=>{});set('iIsp',isp);
  const asn=M.asn||W.connection?.asn;set('iAsn',asn?'AS'+asn+' · looking up…':'Unknown');
  if(asn)asName(asn).then(n=>{set('iAsn',n?n+' · AS'+asn:'AS'+asn);meta.upstream=n||''});
  set('iLoc',[M.city||W.city,M.region||W.region,M.country||W.country_code].filter(Boolean).join(', ')||'Unknown');
@@ -143,7 +145,7 @@ $('go').onclick=async()=>{
   $('why').innerHTML=c.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'<li>Score: '+c.score+'/100</li>';
   const t=new Date().toLocaleString([], {day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
   const h=getH();h.unshift({t,dl:d.mbps,up:u.mbps,ping:p.ping,jit:p.jitter,type:c.label.replace('Likely ','')});putH(h);renderH();
-  lastText=`NexSpeed result (${t})\nDownload: ${fmt(d.mbps)} Mbps\nUpload: ${fmt(u.mbps)} Mbps\nPing: ${p.ping.toFixed(0)} ms (under load ${lp.toFixed(0)} ms)\nJitter: ${p.jitter.toFixed(1)} ms\nLink: ${c.label} (${c.score}/100)\nISP: ${meta.isp||'-'}\nNetwork: ${meta.upstream||'-'} (AS${meta.asn||'-'})\nIPv4: ${meta.ip4||'-'}\nIPv6: ${meta.ip6||'-'}\nServer: ${IATA[meta.colo]||meta.colo||'-'}`;
+  lastText=`NexSpeed result (${t})\nDownload: ${fmt(d.mbps)} Mbps\nUpload: ${fmt(u.mbps)} Mbps\nPing: ${p.ping.toFixed(0)} ms (under load ${lp.toFixed(0)} ms)\nJitter: ${p.jitter.toFixed(1)} ms\nLink: ${c.label} (${c.score}/100)\nISP: ${meta.isp||'-'}${meta.reg?' (IP registered to '+meta.reg+')':''}\nNetwork: ${meta.upstream||'-'} (AS${meta.asn||'-'})\nIPv4: ${meta.ip4||'-'}\nIPv6: ${meta.ip6||'-'}\nServer: ${IATA[meta.colo]||meta.colo||'-'}`;
  }catch(e){set('ph','Test failed — check connection');gauge(0)}
  b.disabled=false;b.textContent='Test again';netLabel();
 };

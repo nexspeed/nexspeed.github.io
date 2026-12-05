@@ -547,7 +547,9 @@ class _HomeState extends State<Home> {
       child: Column(children: [
         KV('Public IPv4', i == null ? '' : (i.ip4.isEmpty ? 'Not detected' : i.ip4)),
         KV('Public IPv6', i == null ? '' : (i.ip6.isEmpty ? 'Not available' : i.ip6)),
-        KV('ISP (IP owner)', i?.isp ?? ''),
+        KV('ISP', i?.isp ?? ''),
+        if (i != null && i.registeredTo.isNotEmpty && i.registeredTo != i.isp)
+          KV('IP registered to', i.registeredTo),
         KV('Network / upstream',
             i == null ? '' : (i.upstream.isEmpty ? i.asn : '${i.upstream} · ${i.asn}')),
         KV('Your location', i == null ? '' : (i.location.isEmpty ? 'Unknown' : i.location)),
