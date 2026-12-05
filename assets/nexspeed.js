@@ -40,7 +40,10 @@ netLabel();
 async function j(u,t=6000){const c=new AbortController();setTimeout(()=>c.abort(),t);const r=await fetch(u,{cache:'no-store',signal:c.signal});if(!r.ok)throw 0;return r}
 /* Real owner of the network (ASN), e.g. AS9541 → Cyber Internet Services (Pvt) Ltd. */
 const cleanHolder=h=>String(h||'').replace(/^[A-Z0-9][A-Z0-9-]*-(AP|AS|NET|PK)(\s+-)?\s+/,'').replace(/^AS\d+\s+/,'').replace(/,\s*[A-Z]{2}$/,'').trim();
+const KNOWN_AS={17557:'PTCL',9541:'Cybernet / StormFiber (Cyber Internet Services)',56167:'Ufone (PTML)',45669:'Jazz (Jazzworld Pakistan)',24499:'Telenor Pakistan',59257:'Zong (CMPak Limited)',23674:'Nayatel',38193:'Transworld (TW1)'};
+const ISP_ALIAS={'PTML':'Ufone (PTML)','CMPak Limited':'Zong (CMPak Limited)'};
 async function asName(asn){
+ if(KNOWN_AS[asn])return KNOWN_AS[asn];
  try{const r=await j('https://stat.ripe.net/data/as-overview/data.json?resource=AS'+asn);const d=await r.json();const h=cleanHolder(d?.data?.holder);if(h)return h}catch(e){}
  try{const r=await j('https://ipinfo.io/json');const d=await r.json();const o=String(d.org||'');if(o.startsWith('AS'+asn))return cleanHolder(o.replace(/^AS\d+\s+/,''))}catch(e){}
  return '';
@@ -53,7 +56,7 @@ async function loadInfo(){
  const ip4=v4.status==='fulfilled'?v4.value.ip:(T.ip&&T.ip.includes('.')?T.ip:'');
  const ip6r=v6.status==='fulfilled'?v6.value.ip:'';const ip6=ip6r&&ip6r.includes(':')?ip6r:(T.ip&&T.ip.includes(':')?T.ip:'');
  set('iV4',ip4||'Not detected');set('iV6',ip6||'Not available');
- const isp=M.asOrganization||W.connection?.isp||W.connection?.org||'Unknown';set('iIsp',isp);
+ let isp=M.asOrganization||W.connection?.isp||W.connection?.org||'Unknown';isp=ISP_ALIAS[isp]||isp;set('iIsp',isp);
  const asn=M.asn||W.connection?.asn;set('iAsn',asn?'AS'+asn+' · looking up…':'Unknown');
  if(asn)asName(asn).then(n=>{set('iAsn',n?n+' · AS'+asn:'AS'+asn);meta.upstream=n||''});
  set('iLoc',[M.city||W.city,M.region||W.region,M.country||W.country_code].filter(Boolean).join(', ')||'Unknown');

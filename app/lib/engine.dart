@@ -405,8 +405,21 @@ String _cleanHolder(String h) => h
     .replaceFirst(RegExp(r',\s*[A-Z]{2}$'), '')
     .trim();
 
+const knownAs = {
+  '17557': 'PTCL',
+  '9541': 'Cybernet / StormFiber (Cyber Internet Services)',
+  '56167': 'Ufone (PTML)',
+  '45669': 'Jazz (Jazzworld Pakistan)',
+  '24499': 'Telenor Pakistan',
+  '59257': 'Zong (CMPak Limited)',
+  '23674': 'Nayatel',
+  '38193': 'Transworld (TW1)',
+};
+const ispAlias = {'PTML': 'Ufone (PTML)', 'CMPak Limited': 'Zong (CMPak Limited)'};
+
 /// Real owner of a network number, e.g. 9541 -> Cyber Internet Services (Pvt) Ltd.
 Future<String> asOwner(String asn) async {
+  if (knownAs.containsKey(asn)) return knownAs[asn]!;
   final d = _json(await _safe(
       getText('https://stat.ripe.net/data/as-overview/data.json?resource=AS$asn')));
   final data = d['data'];
@@ -449,6 +462,7 @@ Future<NetInfo> fetchInfo() async {
   n.ip4 = v4.contains('.') ? v4 : (tip.contains('.') ? tip : '');
   n.ip6 = v6.contains(':') ? v6 : (tip.contains(':') ? tip : '');
   n.isp = '${meta['asOrganization'] ?? conn['isp'] ?? conn['org'] ?? 'Unknown'}';
+  n.isp = ispAlias[n.isp] ?? n.isp;
   final asn = meta['asn'] ?? conn['asn'];
   n.asn = asn == null ? 'Unknown' : 'AS$asn';
   if (asn != null) n.upstream = await asOwner('$asn');
